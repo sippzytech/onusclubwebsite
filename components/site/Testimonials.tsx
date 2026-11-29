@@ -16,8 +16,9 @@ import { TESTIMONIALS } from '@/lib/site'
 
 // Placeholder quotes so the design can be reviewed in development with
 // realistic content. The names are invented, so they must never ship: the
-// component returns null in production while TESTIMONIALS is empty.
-const SAMPLE = [
+// component returns null in production while TESTIMONIALS is empty, and the
+// NODE_ENV check (replaced at build time) drops the text from the live bundle.
+const SAMPLE = process.env.NODE_ENV === 'production' ? [] : [
   {
     quote: 'Our regulars stopped asking for paper cards in the first week. They just hold up their phone and the stamp is there before I’ve finished the coffee.',
     name: 'Lotte de Vries',
