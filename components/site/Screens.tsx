@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from 'motion/react'
 import { StatusBar } from './Phone'
-import { WalletPass } from './WalletPass'
+import { WalletPass, type PassDesign } from './WalletPass'
 import { cn } from '@/lib/utils'
 
 // Code-drawn phone screens. All sizes are in cqw (percent of the phone
@@ -339,6 +339,47 @@ export function HomeScreen({ tapWallet }: { tapWallet: boolean }) {
         {['📞', '🧭', '✉️', '🎵'].map(g => (
           <div key={g} className="grid aspect-square place-items-center rounded-[4.4cqw] bg-white/90 text-[7cqw]">{g}</div>
         ))}
+      </div>
+    </div>
+  )
+}
+
+// Wallet's stack view: several loyalty passes, only their tops showing, with
+// Café Bloom at the front. `tapFront` presses the front card before it opens.
+export function WalletStackScreen({ others, tapFront, filled }: {
+  others: { name: string; design: PassDesign; total: number; filled: number; strip?: string }[]
+  tapFront: boolean
+  filled: number
+}) {
+  return (
+    <div className="flex h-full flex-col bg-black">
+      <StatusBar dark />
+      <div className="flex items-center justify-between px-[7%] text-white">
+        <div className="text-[9.6cqw] font-bold tracking-tight">Wallet</div>
+        <div className="grid h-[8.4cqw] w-[8.4cqw] place-items-center rounded-full bg-white/15 text-[6cqw]">+</div>
+      </div>
+      <div className="mt-[4cqw] px-[4%]">
+        {others.map((p, i) => (
+          <motion.div
+            key={p.name}
+            // Only the header band of each card peeks out of the stack.
+            className="h-[15cqw] overflow-hidden rounded-t-[3.6cqw]"
+            initial={{ y: 40, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.06 * i, type: 'spring', stiffness: 260, damping: 26 }}
+          >
+            <WalletPass filled={p.filled} total={p.total} name={p.name} design={p.design} strip={p.strip} />
+          </motion.div>
+        ))}
+        <motion.div
+          initial={{ y: 60, opacity: 0 }}
+          animate={tapFront ? { y: 0, opacity: 1, scale: [1, 0.97, 1] } : { y: 0, opacity: 1 }}
+          // The press is a three-step keyframe, which springs cannot do (Motion
+          // throws and stops every animation on the page), so it uses a tween.
+          transition={tapFront ? { duration: 0.35 } : { delay: 0.06 * others.length, type: 'spring', stiffness: 260, damping: 26 }}
+        >
+          <WalletPass filled={filled} total={6} strip="/strips/cafe-bloom.jpg" logo="B" />
+        </motion.div>
       </div>
     </div>
   )

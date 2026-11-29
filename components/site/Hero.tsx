@@ -2,22 +2,27 @@
 
 import { AnimatePresence, motion } from 'motion/react'
 import { Phone } from './Phone'
-import { HomeScreen, WalletScreen } from './Screens'
+import { HomeScreen, WalletScreen, WalletStackScreen } from './Screens'
 import { ButtonLink, Eyebrow, Headline, useTicker } from './primitives'
-import { SIGNUP_URL } from '@/lib/site'
+import { SIGNUP_URL, TEMPLATE_SHOWCASE } from '@/lib/site'
 
 const STAMPS = 6
 
 // The hero phone plays a short story on a loop, after Perkstar's "Customise
-// everything" clip, built in code with our own pass:
-//   home screen → tap Wallet → pass opens → stamps fill → reward banner.
+// everything" clip, built in code with our own passes:
+//   home screen → tap Wallet → the stack of loyalty cards → tap Café Bloom →
+//   pass opens → stamps fill → reward banner.
 // One tick is TICK ms; each frame says which scene shows and how full the
 // card is.
 const TICK = 750
-const SCRIPT: { scene: 'home' | 'pass'; filled: number; tap?: boolean; banner?: boolean }[] = [
+const STACK = ['The Barbers', 'Verve Gym', 'Gelato Bianco', 'Koffie & Co'].map(n => TEMPLATE_SHOWCASE.find(t => t.name === n)!)
+const SCRIPT: { scene: 'home' | 'stack' | 'pass'; filled: number; tap?: boolean; banner?: boolean }[] = [
   { scene: 'home', filled: 0 },
   { scene: 'home', filled: 0 },
   { scene: 'home', filled: 0, tap: true },
+  { scene: 'stack', filled: 0 },
+  { scene: 'stack', filled: 0 },
+  { scene: 'stack', filled: 0, tap: true },
   { scene: 'pass', filled: 0 },
   ...Array.from({ length: STAMPS }, (_, i) => ({ scene: 'pass' as const, filled: i + 1 })),
   { scene: 'pass', filled: STAMPS, banner: true },
@@ -28,7 +33,7 @@ const SCRIPT: { scene: 'home' | 'pass'; filled: number; tap?: boolean; banner?: 
 
 export default function Hero() {
   // Reduced motion holds a calm frame: the pass, part-filled.
-  const t = useTicker(SCRIPT.length, TICK, 7)
+  const t = useTicker(SCRIPT.length, TICK, 10)
   const frame = SCRIPT[t]
   const filled = frame.filled
   const full = filled === STAMPS
@@ -95,31 +100,32 @@ export default function Hero() {
         {/* A big phone that runs off the bottom of the hero, Tellet-style:
             the column has a fixed height and the section clips the rest. */}
         <div className="relative mx-auto h-[440px] w-full max-w-[480px] sm:h-[520px] lg:h-full lg:min-h-[560px] lg:self-stretch">
-          <div className="absolute left-1/2 top-0 z-10 w-[300px] -translate-x-1/2 [perspective:1600px] sm:w-[340px] lg:w-[400px]">
+          <div className="absolute left-1/2 top-0 z-10 w-[300px] -translate-x-1/2 sm:w-[340px] lg:w-[400px]">
             <motion.div
-              initial={{ opacity: 0, y: 140, rotateX: 28, rotateZ: -4 }}
-              animate={{ opacity: 1, y: 0, rotateX: 14, rotateY: -10, rotateZ: -7 }}
-              transition={{ duration: 1.2, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              style={{ transformStyle: 'preserve-3d' }}
+              initial={{ opacity: 0, y: 140 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             >
-              {/* Slow drift so the tilted phone feels alive */}
-              <motion.div
-                animate={{ rotateY: [0, 6, 0], rotateX: [0, -3, 0] }}
-                transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-              >
                 <Phone>
                   <AnimatePresence initial={false}>
                     <motion.div
                       key={frame.scene}
                       className="absolute inset-0"
-                      // The pass zooms open from roughly where the Wallet icon sits.
-                      style={{ transformOrigin: '22% 42%' }}
-                      initial={frame.scene === 'pass' ? { scale: 0.18, opacity: 0, borderRadius: 40 } : { opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1, borderRadius: 0 }}
+                      // Wallet zooms open from its home-screen icon; the pass
+                      // rises from the front of the stack.
+                      style={{ transformOrigin: '12% 38%' }}
+                      initial={frame.scene === 'stack' ? { scale: 0.18, opacity: 0 } : frame.scene === 'pass' ? { y: '18%', opacity: 0 } : { opacity: 0 }}
+                      animate={{ scale: 1, y: 0, opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      {frame.scene === 'home' ? <HomeScreen tapWallet={!!frame.tap} /> : <WalletScreen filled={filled} total={STAMPS} />}
+                      {frame.scene === 'home' ? (
+                        <HomeScreen tapWallet={!!frame.tap} />
+                      ) : frame.scene === 'stack' ? (
+                        <WalletStackScreen others={STACK} tapFront={!!frame.tap} filled={0} />
+                      ) : (
+                        <WalletScreen filled={filled} total={STAMPS} />
+                      )}
                     </motion.div>
                   </AnimatePresence>
 
@@ -146,7 +152,6 @@ export default function Hero() {
                     )}
                   </AnimatePresence>
                 </Phone>
-              </motion.div>
             </motion.div>
           </div>
 
