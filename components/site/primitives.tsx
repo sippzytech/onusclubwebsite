@@ -74,7 +74,17 @@ export function Headline({
       <motion.span aria-hidden initial="hidden" whileInView="shown" viewport={{ once: true }}>
         {words.map(({ word, accent }, i) => {
           return (
-            <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+            // Each word rises out of a clipping box. The box gets extra room
+            // below (and, for the italic serif, to the right) so descenders
+            // like the g in "regulars" are not cut; the negative margins give
+            // that room back so line spacing is unchanged.
+            <span
+              key={i}
+              className={cn(
+                'inline-block overflow-hidden pb-[0.22em] -mb-[0.14em] align-bottom',
+                accent && 'pr-[0.08em] -mr-[0.08em]',
+              )}
+            >
               <motion.span
                 className={cn('inline-block', accent && cn('font-serif font-normal italic', accentClassName))}
                 variants={{ hidden: { y: '110%' }, shown: { y: 0 } }}
