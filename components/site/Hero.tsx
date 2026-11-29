@@ -16,7 +16,7 @@ export default function Hero() {
   const full = filled === STAMPS
 
   return (
-    <section className="relative overflow-hidden bg-cream pb-20 pt-32 sm:pt-36 lg:pb-28">
+    <section className="relative overflow-hidden bg-cream pt-32 sm:pt-36">
       {/* Soft background: a warm glow and one hand-drawn loop, Tellet-style */}
       <div aria-hidden className="pointer-events-none absolute -right-40 top-10 h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(176,137,79,0.18),transparent_65%)]" />
       <svg aria-hidden viewBox="0 0 1200 600" className="pointer-events-none absolute inset-x-0 top-24 w-full opacity-[0.07]" fill="none">
@@ -31,8 +31,8 @@ export default function Hero() {
         />
       </svg>
 
-      <div className="relative mx-auto grid max-w-[1180px] items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
-        <div className="text-center lg:text-left">
+      <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+        <div className="text-center lg:pb-24 lg:text-left">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <Eyebrow>Loyalty cards for Apple &amp; Google Wallet</Eyebrow>
           </motion.div>
@@ -74,22 +74,22 @@ export default function Hero() {
           </motion.ul>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[420px]">
+        {/* A big phone that runs off the bottom of the hero, Tellet-style:
+            the column has a fixed height and the section clips the rest. */}
+        <div className="relative mx-auto h-[440px] w-full max-w-[480px] sm:h-[520px] lg:h-[620px]">
           <motion.div
-            initial={{ opacity: 0, y: 60, rotate: 4 }}
-            animate={{ opacity: 1, y: 0, rotate: 0 }}
-            transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 mx-auto w-[68%] min-w-[230px] max-w-[300px]"
+            initial={{ opacity: 0, y: 120 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute left-1/2 top-0 z-10 w-[300px] -translate-x-1/2 sm:w-[340px] lg:w-[400px]"
           >
-            <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}>
-              <Phone>
-                <WalletScreen filled={filled} total={STAMPS} />
-              </Phone>
-            </motion.div>
+            <Phone>
+              <WalletScreen filled={filled} total={STAMPS} />
+            </Phone>
           </motion.div>
 
           {/* Floating chip: each stamp as it lands */}
-          <div className="absolute left-0 top-[30%] z-20 sm:-left-6">
+          <div className="absolute left-0 top-[34%] z-20 lg:-left-10">
             <AnimatePresence mode="wait">
               {filled > 0 && !full && (
                 <motion.div
@@ -111,7 +111,7 @@ export default function Hero() {
           </div>
 
           {/* Floating notification: when the card fills */}
-          <div className="absolute bottom-[14%] right-0 z-20 w-[230px] sm:-right-8">
+          <div className="absolute right-0 top-[60%] z-20 w-[230px] lg:-right-10">
             <AnimatePresence>
               {full && (
                 <motion.div
