@@ -11,14 +11,17 @@ import { motion, useReducedMotion } from 'motion/react'
 
 const LOOP = 9
 // Route in map units: up the side street, then right along the main street.
-const START = { x: 150, y: 300 }
-const CORNER = { x: 150, y: 172 }
+// The route uses the middle side street (x 430), so it stays in frame when
+// a narrow screen crops the left of the map.
+const START = { x: 430, y: 300 }
+const CORNER = { x: 430, y: 172 }
 const END = { x: 632, y: 172 }
 const SHOP = { x: 700, y: 132 }
 const FENCE_R = 96
 
-// Walk occupies 4–62% of the loop; the side street is ~21% of the distance.
-const T = { appear: 0.04, corner: 0.16, arrive: 0.62, enter: 0.53, leave: 0.93 }
+// Walk occupies 4–62% of the loop; the side street is ~39% of the distance,
+// and the geofence edge is crossed ~91% of the way along.
+const T = { appear: 0.04, corner: 0.27, arrive: 0.62, enter: 0.56, leave: 0.93 }
 
 export default function NearbyMap() {
   const reduce = useReducedMotion()
@@ -27,7 +30,7 @@ export default function NearbyMap() {
   const still = reduce ? { duration: 0 } : undefined
 
   return (
-    <div className="relative h-[260px] w-full overflow-hidden rounded-2xl bg-[#1b2420]">
+    <div className="relative h-[220px] w-full overflow-hidden rounded-2xl bg-[#1b2420] sm:h-[260px]">
       <motion.svg
         viewBox="0 40 820 300"
         preserveAspectRatio="xMaxYMid slice"
@@ -66,8 +69,8 @@ export default function NearbyMap() {
             </g>
           ))}
         </g>
-        <text x="300" y="176" fontSize="10.5" fill="#9aa59f" fontWeight="600" letterSpacing="0.5">Westerstraat</text>
-        <text x="146" y="250" fontSize="9.5" fill="#86918b" fontWeight="600" transform="rotate(-90 146 250)" textAnchor="middle">2e Leliedwarsstraat</text>
+        <text x="470" y="176" fontSize="10.5" fill="#9aa59f" fontWeight="600" letterSpacing="0.5">Westerstraat</text>
+        <text x="426" y="250" fontSize="9.5" fill="#86918b" fontWeight="600" transform="rotate(-90 426 250)" textAnchor="middle">2e Leliedwarsstraat</text>
 
         {/* Route: faint full path, then the walked part drawing on top */}
         <path d={`M${START.x} ${START.y} V${CORNER.y} H${END.x}`} stroke="#5fb6ff" strokeOpacity="0.25" strokeWidth="4" strokeDasharray="2 8" strokeLinecap="round" fill="none" />
@@ -155,7 +158,7 @@ export default function NearbyMap() {
       </motion.div>
 
       {/* Distance chip */}
-      <div className="absolute bottom-3 left-3 rounded-full bg-black/45 px-3 py-1.5 text-[11px] font-semibold text-white/85 backdrop-blur">
+      <div className="absolute bottom-3 right-3 rounded-full bg-black/45 px-3 py-1.5 text-[11px] font-semibold text-white/85 backdrop-blur">
         Nearby alert · within 100 m
       </div>
     </div>

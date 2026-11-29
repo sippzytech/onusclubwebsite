@@ -103,13 +103,15 @@ export default function Hero() {
                   <AnimatePresence initial={false}>
                     <motion.div
                       key={frame.scene}
-                      className="absolute inset-0"
+                      // The incoming scene sits on top and the outgoing one
+                      // disappears quickly, so two screens never show at once.
+                      className="absolute inset-0 z-10"
                       // Wallet zooms open from its home-screen icon; the pass
                       // rises from the front of the stack.
                       style={{ transformOrigin: '12% 38%' }}
                       initial={frame.scene === 'stack' ? { scale: 0.18, opacity: 0 } : frame.scene === 'pass' ? { y: '18%', opacity: 0 } : { opacity: 0 }}
                       animate={{ scale: 1, y: 0, opacity: 1 }}
-                      exit={{ opacity: 0 }}
+                      exit={{ opacity: 0, zIndex: 0, transition: { duration: 0.12 } }}
                       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                     >
                       {frame.scene === 'home' ? (
