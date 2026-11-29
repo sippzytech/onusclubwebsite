@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 
 // Card templates, shown the way Fizens shows testimonials: a heading on the
 // left, two columns of passes drifting vertically in opposite directions on
-// the right, faded out at the top and bottom.
+// the right.
 
 const COLUMNS = [
   TEMPLATE_SHOWCASE.filter((_, i) => i % 2 === 0),
@@ -42,7 +42,7 @@ export default function TemplateShowcase() {
         </div>
 
         <div
-          className="relative grid h-[560px] grid-cols-2 gap-4 overflow-hidden sm:h-[640px] sm:gap-5 [mask-image:linear-gradient(to_bottom,transparent,#000_4%,#000_96%,transparent)]"
+          className="relative grid h-[560px] grid-cols-2 gap-4 overflow-hidden sm:h-[640px] sm:gap-5"
           aria-label="Example loyalty cards made from OnUsClub templates"
         >
           {COLUMNS.map((col, c) => (
