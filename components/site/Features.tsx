@@ -33,7 +33,7 @@ function WalletVisual() {
   const t = useTicker(9, 1000, 4)
   return (
     <div className="@container w-full max-w-[340px] -rotate-2">
-      <WalletPass filled={Math.min(t, 6)} />
+      <WalletPass filled={Math.min(t, 6)} strip="/strips/cafe-bloom.jpg" logo="B" />
     </div>
   )
 }
