@@ -162,18 +162,6 @@ body {
   font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Infinite marquee: content is rendered twice, so -50% is one full loop. */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-.marquee {
-  animation: marquee var(--marquee-duration, 40s) linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee { animation: none; }
-}
-
 /* Vertical marquee for the card-template columns (content rendered twice). */
 @keyframes marquee-y {
   from { transform: translateY(0); }

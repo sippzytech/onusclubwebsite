@@ -1,6 +1,5 @@
 import Nav from '@/components/site/Nav'
 import Hero from '@/components/site/Hero'
-import { BusinessMarquee } from '@/components/site/Marquees'
 import TemplateShowcase from '@/components/site/TemplateShowcase'
 import Story from '@/components/site/Story'
 import VideoShowcase from '@/components/site/VideoShowcase'
@@ -22,7 +21,6 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <BusinessMarquee />
         <Story />
         <VideoShowcase />
         <Features />

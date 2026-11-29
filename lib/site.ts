@@ -29,11 +29,6 @@ export const VIDEOS: Record<'signup' | 'wallet' | 'scanner', { src: string | nul
   scanner: { src: null },
 }
 
-export const BUSINESS_TYPES = [
-  'Cafés', 'Bakeries', 'Barbers', 'Hair salons', 'Nail studios', 'Gyms',
-  'Ice cream parlours', 'Juice bars', 'Florists', 'Pizzerias', 'Lunchrooms', 'Beauty clinics',
-]
-
 export const STORY_STEPS = [
   {
     eyebrow: '01 · Scan',
