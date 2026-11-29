@@ -31,7 +31,7 @@ export default function Hero() {
         />
       </svg>
 
-      <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+      <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 px-5 sm:px-8 lg:min-h-[calc(100svh-9rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
         <div className="text-center lg:pb-24 lg:text-left">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <Eyebrow>The next one’s on us</Eyebrow>
@@ -76,7 +76,7 @@ export default function Hero() {
 
         {/* A big phone that runs off the bottom of the hero, Tellet-style:
             the column has a fixed height and the section clips the rest. */}
-        <div className="relative mx-auto h-[440px] w-full max-w-[480px] sm:h-[520px] lg:h-[620px]">
+        <div className="relative mx-auto h-[440px] w-full max-w-[480px] sm:h-[520px] lg:h-full lg:min-h-[560px] lg:self-stretch">
           <motion.div
             initial={{ opacity: 0, y: 120 }}
             animate={{ opacity: 1, y: 0 }}
