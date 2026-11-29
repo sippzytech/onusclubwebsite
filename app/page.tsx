@@ -5,6 +5,7 @@ import Testimonials from '@/components/site/Testimonials'
 import Story from '@/components/site/Story'
 import VideoShowcase from '@/components/site/VideoShowcase'
 import Features from '@/components/site/Features'
+import DashboardShowcase from '@/components/site/DashboardShowcase'
 import Setup from '@/components/site/Setup'
 import Pricing from '@/components/site/Pricing'
 import FAQ from '@/components/site/FAQ'
@@ -25,6 +26,7 @@ export default function Home() {
         <Story />
         <VideoShowcase />
         <Features />
+        <DashboardShowcase />
         <TemplateShowcase />
         <Testimonials />
         <Setup />
