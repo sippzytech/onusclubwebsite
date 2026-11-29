@@ -34,12 +34,12 @@ export default function Hero() {
       <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
         <div className="text-center lg:pb-24 lg:text-left">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <Eyebrow>Loyalty cards for Apple &amp; Google Wallet</Eyebrow>
+            <Eyebrow>The next one’s on us</Eyebrow>
           </motion.div>
           <Headline
             as="h1"
-            text="The next one’s *on us.*"
-            className="mt-6 text-[clamp(48px,8vw,96px)] font-extrabold leading-[0.98] tracking-[-0.035em] text-forest"
+            text="Turn first visits into *regulars.*"
+            className="mt-6 text-[clamp(44px,7vw,84px)] font-extrabold leading-[0.98] tracking-[-0.035em] text-forest"
           />
           <motion.p
             initial={{ opacity: 0, y: 14 }}
@@ -47,8 +47,8 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.35 }}
             className="mx-auto mt-6 max-w-[520px] text-[18px] leading-relaxed text-muted lg:mx-0 sm:text-[20px]"
           >
-            A digital stamp card your customers keep in their phone’s wallet. No app to download, no paper to lose,
-            and a gentle nudge that brings them back.
+            A digital stamp card in Apple &amp; Google Wallet. Customers add it with one scan, your staff scan it to add a
+            stamp, and a lock-screen nudge brings them back. No app, no paper.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 14 }}
