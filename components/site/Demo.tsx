@@ -96,12 +96,13 @@ export default function Demo() {
                 </span>
               </motion.div>
             ) : (
-              <motion.form key="form" onSubmit={handleSubmit} noValidate exit={{ opacity: 0 }} className="relative mx-auto max-w-[720px]">
+              <motion.form key="form" onSubmit={handleSubmit} noValidate exit={{ opacity: 0 }} className="relative mx-auto max-w-[780px]">
                 <div className="flex flex-col gap-3 rounded-[36px] bg-white/[0.07] p-2 ring-1 ring-cream/10 sm:flex-row sm:rounded-full">
                   <label className="sr-only" htmlFor="d-name">Your name</label>
                   <input
                     id="d-name"
-                    className={field(errors.name)}
+                    // Name stays compact; email gets the remaining width.
+                    className={cn(field(errors.name), 'sm:w-[200px] sm:flex-none')}
                     placeholder="Your name"
                     autoComplete="name"
                     value={name}
@@ -112,7 +113,7 @@ export default function Demo() {
                   <input
                     id="d-email"
                     type="email"
-                    className={field(errors.email)}
+                    className={cn(field(errors.email), 'sm:min-w-0 sm:flex-1')}
                     placeholder="Email address"
                     autoComplete="email"
                     value={email}
