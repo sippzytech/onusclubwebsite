@@ -42,7 +42,7 @@ export default function TemplateShowcase() {
         </div>
 
         <div
-          className="relative grid h-[560px] grid-cols-2 gap-4 overflow-hidden sm:h-[640px] sm:gap-5 [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_86%,transparent)]"
+          className="relative grid h-[560px] grid-cols-2 gap-4 overflow-hidden sm:h-[640px] sm:gap-5 [mask-image:linear-gradient(to_bottom,transparent,#000_4%,#000_96%,transparent)]"
           aria-label="Example loyalty cards made from OnUsClub templates"
         >
           {COLUMNS.map((col, c) => (
