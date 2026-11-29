@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { AnimatePresence, motion } from 'motion/react'
 import { QrGlyph } from './Screens'
 import { WalletPass } from './WalletPass'
@@ -129,22 +128,68 @@ function PointsVisual() {
   )
 }
 
+// A street map that slowly pans while a customer walks towards the shop. As
+// they enter the geofence the ring pulses and the lock-screen nudge slides in.
+// Everything runs on one shared loop length so the beats stay in sync.
+const MAP_LOOP = 7
+
 function NearbyVisual() {
+  const loop = { duration: MAP_LOOP, repeat: Infinity, ease: 'easeInOut' as const }
   return (
-    <div className="relative h-[190px] w-full max-w-[260px]">
-      {[0, 1, 2].map(i => (
-        <motion.span
-          key={i}
-          className="absolute left-1/2 top-[38px] -ml-12 -mt-12 h-24 w-24 rounded-full border border-gold/60"
-          animate={{ scale: [0.4, 1.9], opacity: [0.8, 0] }}
-          transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.8, ease: 'easeOut' }}
-        />
-      ))}
-      <span className="absolute left-1/2 top-[14px] -ml-6 grid h-12 w-12 place-items-center rounded-full bg-gold text-[20px] text-forest shadow-lg">📍</span>
-      <div className="absolute inset-x-0 bottom-0 rounded-2xl bg-cream/95 p-3 text-forest shadow-lg">
+    <div className="relative h-[230px] w-full overflow-hidden rounded-2xl bg-[#1b3325]">
+      {/* Map layer, larger than the frame so it can pan */}
+      <motion.svg
+        viewBox="0 0 800 400"
+        className="absolute -left-[10%] -top-[20%] h-[150%] w-[130%]"
+        animate={{ x: [0, -40, 0], y: [0, -18, 0] }}
+        transition={{ duration: MAP_LOOP * 2, repeat: Infinity, ease: 'easeInOut' }}
+        aria-hidden
+      >
+        {/* Blocks */}
+        {[
+          [20, 20, 160, 110], [210, 20, 190, 110], [430, 20, 150, 110], [610, 20, 170, 110],
+          [20, 170, 160, 90], [210, 170, 190, 90], [430, 170, 150, 90], [610, 170, 170, 90],
+          [20, 300, 160, 90], [210, 300, 190, 90], [430, 300, 150, 90], [610, 300, 170, 90],
+        ].map(([x, y, w, h], i) => (
+          <rect key={i} x={x} y={y} width={w} height={h} rx="10" fill={i === 5 ? '#2c5a40' : '#22402f'} />
+        ))}
+        {/* Park */}
+        <rect x="430" y="300" width="150" height="90" rx="10" fill="#2f5e3c" />
+        {/* Canal */}
+        <path d="M0 150 C 200 140, 400 160, 800 148" stroke="#2a4f6a" strokeWidth="12" fill="none" opacity="0.7" />
+        {/* Street labels as faint lines */}
+        {[40, 230, 450, 630].map(x => <rect key={x} x={x} y="62" width="70" height="5" rx="2.5" fill="#ffffff" opacity="0.08" />)}
+      </motion.svg>
+
+      {/* The shop and its geofence, fixed in the middle of the frame */}
+      <div className="absolute left-[56%] top-[42%]">
+        {[0, 1].map(i => (
+          <motion.span
+            key={i}
+            className="absolute -left-14 -top-14 h-28 w-28 rounded-full border border-gold/70 bg-gold/5"
+            animate={{ scale: [0.5, 1.6], opacity: [0.7, 0] }}
+            transition={{ duration: 2.2, repeat: Infinity, delay: i * 1.1, ease: 'easeOut' }}
+          />
+        ))}
+        <span className="absolute -left-5 -top-5 grid h-10 w-10 place-items-center rounded-full bg-gold text-[16px] shadow-lg ring-4 ring-gold/25">☕</span>
+      </div>
+
+      {/* The customer walking up the street */}
+      <motion.div
+        className="absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#5fb6ff] ring-4 ring-[#5fb6ff]/30"
+        animate={{ left: ['6%', '30%', '46%', '50%', '50%', '6%'], top: ['80%', '72%', '58%', '52%', '52%', '80%'] }}
+        transition={{ ...loop, times: [0, 0.3, 0.5, 0.58, 0.95, 1] }}
+      />
+
+      {/* Lock-screen nudge, shown while they are inside the geofence */}
+      <motion.div
+        className="absolute inset-x-3 top-3 rounded-2xl bg-cream/95 p-3 text-forest shadow-lg sm:left-auto sm:w-[270px]"
+        animate={{ opacity: [0, 0, 1, 1, 0], y: [-14, -14, 0, 0, -14] }}
+        transition={{ ...loop, times: [0, 0.5, 0.58, 0.9, 0.97] }}
+      >
         <div className="flex justify-between text-[11px] text-muted"><span className="font-semibold text-forest">Café Bloom</span><span>nearby</span></div>
         <div className="text-[13px] font-semibold">You’re around the corner ☕ 2 stamps to go</div>
-      </div>
+      </motion.div>
     </div>
   )
 }
@@ -188,16 +233,7 @@ export default function Features() {
           <Tile className="lg:col-span-2" title={f.fair.title} body={f.fair.body} delay={0.05}><FairVisual /></Tile>
           <Tile className="lg:col-span-2" dark title={f.points.title} body={f.points.body} delay={0.1}><PointsVisual /></Tile>
           <Tile className="lg:col-span-2" title={f.team.title} body={f.team.body}><TeamVisual /></Tile>
-          <Tile className="lg:col-span-2" dark title={f.nearby.title} body={f.nearby.body} delay={0.05}><NearbyVisual /></Tile>
-          <Reveal delay={0.1} className="h-full lg:col-span-2">
-            <div className="relative h-full min-h-[320px] overflow-hidden rounded-[28px]">
-              <Image src="/step_4.png" alt="A customer collecting a reward at the counter" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest/85 to-transparent p-7 pt-24 text-cream">
-                <div className="text-[21px] font-bold tracking-tight">Made for the counter</div>
-                <p className="mt-1 max-w-[380px] text-[15px] text-cream/80">Designed for the five seconds you have between one order and the next.</p>
-              </div>
-            </div>
-          </Reveal>
+          <Tile className="lg:col-span-4" dark title={f.nearby.title} body={f.nearby.body} delay={0.05}><NearbyVisual /></Tile>
         </div>
       </div>
     </section>
