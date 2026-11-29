@@ -168,3 +168,18 @@ export const TEMPLATE_SHOWCASE: { name: string; strip: string; reward: string; m
   { name: 'Cadeautje', strip: '/strips/gifts.jpg', reward: '€5 off', member: 'Tess', total: 6, filled: 5, design: { bg: '#5C1A28', fg: '#FFF4F0', filled: '#E8C46A', icon: 'gift' } },
   { name: 'Forno', strip: '/strips/pizza.jpg', reward: 'Free dessert', member: 'Luuk', total: 5, filled: 3, design: { bg: '#1B1D2A', fg: '#F4F1EA', filled: '#D4AF6A', icon: 'star', badge: 'outline' } },
 ]
+
+// Customer quotes for the "Don't just take our word for it" section.
+//
+// 🚨 Real quotes only, from real customers, with their permission to use
+// their name, business and photo. Invented testimonials were removed from
+// this site in Oct 2026 (EU Unfair Commercial Practices Directive, and they
+// put the Google approvals at risk). While this list is empty the section
+// does not render in production; the dev preview shows a labelled sample.
+export const TESTIMONIALS: {
+  quote: string
+  name: string
+  business: string
+  /** Optional, public path to a square photo, e.g. /people/anna.jpg */
+  photo?: string
+}[] = []

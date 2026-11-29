@@ -1,6 +1,7 @@
 import Nav from '@/components/site/Nav'
 import Hero from '@/components/site/Hero'
 import TemplateShowcase from '@/components/site/TemplateShowcase'
+import Testimonials from '@/components/site/Testimonials'
 import Story from '@/components/site/Story'
 import VideoShowcase from '@/components/site/VideoShowcase'
 import Features from '@/components/site/Features'
@@ -13,8 +14,8 @@ import Footer from '@/components/site/Footer'
 // Section backgrounds alternate cream → forest → mint → cream → sage → gold →
 // forest so each scene reads as its own chapter while scrolling.
 //
-// Testimonials stay out until there are real customers to quote, with real
-// names, given with permission (see the note in the previous page.tsx).
+// Testimonials render only real quotes from TESTIMONIALS in lib/site.ts;
+// with none, the section is hidden in production.
 export default function Home() {
   return (
     <>
@@ -25,6 +26,7 @@ export default function Home() {
         <VideoShowcase />
         <Features />
         <TemplateShowcase />
+        <Testimonials />
         <Setup />
         <Pricing />
         <FAQ />
