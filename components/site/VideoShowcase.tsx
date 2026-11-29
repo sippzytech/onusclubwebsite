@@ -1,10 +1,11 @@
 'use client'
 
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
 import { Phone } from './Phone'
 import { SignupScreen, StaffScanScreen, WalletScreen } from './Screens'
 import { Eyebrow, Headline, Reveal, useTicker } from './primitives'
+import { cn } from '@/lib/utils'
 import { VIDEOS } from '@/lib/site'
 
 // Three phones that play screen recordings once they exist (see VIDEOS in
@@ -34,9 +35,29 @@ const PHONES = [
 
 export default function VideoShowcase() {
   const ref = useRef<HTMLElement>(null)
+  const rowRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const ySide = useTransform(scrollYProgress, [0, 1], [80, -40])
   const yMid = useTransform(scrollYProgress, [0, 1], [20, -90])
+
+  // Desktop: three phones in a row with parallax and a slight tilt.
+  // Mobile: a swipeable row, one phone at a time, no parallax or tilt; the
+  // parallax offsets made stacked phones overlap their captions.
+  const [desktop, setDesktop] = useState(false)
+  const [active, setActive] = useState(0)
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 640px)')
+    const update = () => setDesktop(mq.matches)
+    update()
+    mq.addEventListener('change', update)
+    return () => mq.removeEventListener('change', update)
+  }, [])
+
+  function onRowScroll() {
+    const el = rowRef.current
+    if (!el) return
+    setActive(Math.round(el.scrollLeft / el.clientWidth))
+  }
 
   return (
     <section ref={ref} className="overflow-hidden bg-mint py-24 sm:py-32">
@@ -51,14 +72,22 @@ export default function VideoShowcase() {
         />
       </div>
 
-      <div className="mx-auto mt-16 grid max-w-[1000px] grid-cols-1 items-start gap-14 px-5 sm:grid-cols-3 sm:gap-6 sm:px-8">
+      <div
+        ref={rowRef}
+        onScroll={onRowScroll}
+        className="mx-auto mt-12 flex max-w-[1000px] snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] sm:mt-16 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-8 [&::-webkit-scrollbar]:hidden"
+      >
         {PHONES.map(({ key, caption, sub, Screen }, i) => {
           const video = VIDEOS[key]
           return (
-            <motion.figure key={key} style={{ y: i === 1 ? yMid : ySide }} className="flex flex-col items-center">
+            <motion.figure
+              key={key}
+              style={desktop ? { y: i === 1 ? yMid : ySide } : undefined}
+              className="flex w-full shrink-0 snap-center flex-col items-center px-5 sm:px-0"
+            >
               <div
-                className="w-[min(52vw,220px)] transition-transform duration-500 hover:rotate-0 sm:w-full sm:max-w-[250px]"
-                style={{ rotate: i === 0 ? '-4deg' : i === 2 ? '4deg' : '0deg' }}
+                className="w-[min(58vw,230px)] transition-transform duration-500 hover:rotate-0 sm:w-full sm:max-w-[250px]"
+                style={desktop ? { rotate: i === 0 ? '-4deg' : i === 2 ? '4deg' : '0deg' } : undefined}
               >
                 <Phone videoSrc={video.src} poster={video.poster}>
                   <Screen />
@@ -71,6 +100,19 @@ export default function VideoShowcase() {
             </motion.figure>
           )
         })}
+      </div>
+
+      {/* Mobile: which phone is showing; tap a dot to jump to it */}
+      <div className="mt-6 flex justify-center gap-2 sm:hidden">
+        {PHONES.map((p, i) => (
+          <button
+            key={p.key}
+            type="button"
+            aria-label={`Show: ${p.caption}`}
+            onClick={() => rowRef.current?.scrollTo({ left: i * rowRef.current.clientWidth, behavior: 'smooth' })}
+            className={cn('h-2 rounded-full transition-all', i === active ? 'w-6 bg-forest' : 'w-2 bg-forest/25')}
+          />
+        ))}
       </div>
     </section>
   )
