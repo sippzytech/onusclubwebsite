@@ -13,11 +13,24 @@ import { TESTIMONIALS } from '@/lib/site'
 // nothing; development shows a clearly labelled sample so the layout can be
 // reviewed without anything invented ever shipping.
 
+// Mock quotes for reviewing the layout in development. Invented, so they
+// must never ship: the component returns null in production while
+// TESTIMONIALS is empty, and every mock card carries a preview label.
 const SAMPLE = [
   {
-    quote: 'Sample quote: replace with a real customer’s words before publishing.',
-    name: 'Customer name',
-    business: 'Business name',
+    quote: 'Our regulars stopped asking for paper cards in the first week. They just hold up their phone and the stamp is there before I’ve finished the coffee.',
+    name: 'Mock: café owner',
+    business: 'Sample café, Utrecht',
+  },
+  {
+    quote: 'Setup took one evening. The birthday message alone brought back customers we hadn’t seen in months.',
+    name: 'Mock: barber',
+    business: 'Sample barbershop, Amsterdam',
+  },
+  {
+    quote: 'My staff love that there’s nothing to remember. Scan, done, next customer.',
+    name: 'Mock: bakery manager',
+    business: 'Sample bakery, Rotterdam',
   },
 ]
 
@@ -39,9 +52,26 @@ export default function Testimonials() {
   return (
     <section className="relative overflow-hidden bg-forest py-24 text-cream sm:py-32">
       {/* Hand-drawn squiggle behind the card, as on Tellet */}
-      <svg aria-hidden viewBox="0 0 1200 500" className="pointer-events-none absolute inset-x-0 top-24 mx-auto w-full max-w-[1200px] opacity-[0.08]" fill="none">
-        <path d="M120 420 C 220 40, 320 40, 360 300 S 520 520, 600 220 S 760 -40, 860 260 S 1020 480, 1100 120" stroke="#F4F1E9" strokeWidth="60" strokeLinecap="round" />
-      </svg>
+      <motion.svg
+        aria-hidden
+        viewBox="0 0 1200 500"
+        className="pointer-events-none absolute inset-x-0 top-24 mx-auto w-full max-w-[1200px] opacity-[0.08]"
+        fill="none"
+        // Gentle drift after the line has drawn itself in.
+        animate={{ y: [0, -14, 0], x: [0, 10, 0] }}
+        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+      >
+        <motion.path
+          d="M120 420 C 220 40, 320 40, 360 300 S 520 520, 600 220 S 760 -40, 860 260 S 1020 480, 1100 120"
+          stroke="#F4F1E9"
+          strokeWidth="60"
+          strokeLinecap="round"
+          initial={{ pathLength: 0 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true, margin: '0px 0px -20% 0px' }}
+          transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
+        />
+      </motion.svg>
 
       <div className="relative mx-auto max-w-[1000px] px-5 sm:px-8">
         <div className="text-center">
@@ -75,7 +105,7 @@ export default function Testimonials() {
                 <blockquote className="relative rounded-[40px] rounded-br-none bg-gold px-8 py-12 text-forest sm:px-14 sm:py-16">
                   {isSample && (
                     <span className="absolute left-6 top-5 rounded-full bg-forest px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gold">
-                      Preview only · not shown on the live site
+                      Mock quote · preview only, never on the live site
                     </span>
                   )}
                   <p className="text-[clamp(20px,2.4vw,28px)] font-medium leading-snug">“{t.quote}”</p>
