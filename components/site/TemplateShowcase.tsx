@@ -53,7 +53,7 @@ export default function TemplateShowcase() {
               >
                 {[...col, ...col].map((t, i) => (
                   <div key={i} className="@container" aria-hidden={i >= col.length}>
-                    <WalletPass filled={t.filled} total={t.total} name={t.name} reward={t.reward} member={t.member} code={t.name.slice(0, 2).toUpperCase() + (i % 9) + 'Q'} design={t.design} />
+                    <WalletPass filled={t.filled} total={t.total} name={t.name} reward={t.reward} member={t.member} code={t.name.slice(0, 2).toUpperCase() + (i % 9) + 'Q'} design={t.design} strip={t.strip} />
                   </div>
                 ))}
               </div>

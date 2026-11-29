@@ -158,17 +158,18 @@ export const FAQS = [
 // Card-template showcase. Each design is one of the product's 24 presets
 // (OnUsClub-backend/packages/shared/src/card-templates.ts), so these are
 // cards a café can actually create today. Business names are examples.
-export const TEMPLATE_SHOWCASE: { name: string; reward: string; member: string; total: number; filled: number; design: PassDesign }[] = [
-  { name: 'Koffie & Co', reward: 'Free cappuccino', member: 'Lotte', total: 6, filled: 4, design: { bg: '#2E1C12', fg: '#F5EFE6', filled: '#C8A24A', icon: 'cup' } },
-  { name: 'The Barbers', reward: 'Free cut', member: 'Daan', total: 5, filled: 3, design: { bg: '#1C1C1E', fg: '#F2F2F2', filled: '#B0B5BD', icon: 'scissors', badge: 'outline' } },
-  { name: 'Gelato Bianco', reward: 'Free scoop', member: 'Sara', total: 5, filled: 4, design: { bg: '#F3D9E3', fg: '#4A2B38', filled: '#E36588', icon: 'heart', patternOpacity: 0.18 } },
-  { name: 'Verve Gym', reward: 'Free PT session', member: 'Noah', total: 5, filled: 4, design: { bg: '#141619', fg: '#FFFFFF', filled: '#FF5C28', icon: 'dumbbell' } },
-  { name: 'Bake Haus', reward: 'Free pastry', member: 'Emma', total: 5, filled: 2, design: { bg: '#7A4A24', fg: '#FFF6E8', filled: '#F0C987', icon: 'sparkle' } },
-  { name: 'The Nail Room', reward: 'Free nail art', member: 'Fleur', total: 5, filled: 2, design: { bg: '#F6E7EC', fg: '#4A2638', filled: '#C2185B', icon: 'sparkle', patternOpacity: 0.2 } },
-  { name: 'Press Juicery', reward: 'Free blend', member: 'Milan', total: 5, filled: 3, design: { bg: '#0E5C4A', fg: '#F2FFF9', filled: '#7BE495', icon: 'droplet', patternOpacity: 0.16 } },
-  { name: 'Wild Stem', reward: 'Free bouquet', member: 'Julia', total: 6, filled: 4, design: { bg: '#1E3A2B', fg: '#F6FFF9', filled: '#F2789F', icon: 'flower', patternOpacity: 0.15 } },
-  { name: 'Pootjes', reward: 'Free treat bag', member: 'Sem', total: 6, filled: 3, design: { bg: '#26384A', fg: '#F2F8FF', filled: '#F5A623', icon: 'paw' } },
-  { name: 'Lumière Salon', reward: 'Free add-on', member: 'Anna', total: 5, filled: 3, design: { bg: '#3B2436', fg: '#FBF2F7', filled: '#D9A3B8', icon: 'scissors' } },
-  { name: 'Cadeautje', reward: '€5 off', member: 'Tess', total: 6, filled: 5, design: { bg: '#5C1A28', fg: '#FFF4F0', filled: '#E8C46A', icon: 'gift' } },
-  { name: 'Forno', reward: 'Free dessert', member: 'Luuk', total: 5, filled: 3, design: { bg: '#1B1D2A', fg: '#F4F1EA', filled: '#D4AF6A', icon: 'star', badge: 'outline' } },
+// Strip photos are free Unsplash images; see public/strips/CREDITS.md.
+export const TEMPLATE_SHOWCASE: { name: string; strip: string; reward: string; member: string; total: number; filled: number; design: PassDesign }[] = [
+  { name: 'Koffie & Co', strip: '/strips/koffie.jpg', reward: 'Free cappuccino', member: 'Lotte', total: 6, filled: 4, design: { bg: '#2E1C12', fg: '#F5EFE6', filled: '#C8A24A', icon: 'cup' } },
+  { name: 'The Barbers', strip: '/strips/barber.jpg', reward: 'Free cut', member: 'Daan', total: 5, filled: 3, design: { bg: '#1C1C1E', fg: '#F2F2F2', filled: '#B0B5BD', icon: 'scissors', badge: 'outline' } },
+  { name: 'Gelato Bianco', strip: '/strips/gelato.jpg', reward: 'Free scoop', member: 'Sara', total: 5, filled: 4, design: { bg: '#F3D9E3', fg: '#4A2B38', filled: '#E36588', icon: 'heart', patternOpacity: 0.18 } },
+  { name: 'Verve Gym', strip: '/strips/gym.jpg', reward: 'Free PT session', member: 'Noah', total: 5, filled: 4, design: { bg: '#141619', fg: '#FFFFFF', filled: '#FF5C28', icon: 'dumbbell' } },
+  { name: 'Bake Haus', strip: '/strips/bakery.jpg', reward: 'Free pastry', member: 'Emma', total: 5, filled: 2, design: { bg: '#7A4A24', fg: '#FFF6E8', filled: '#F0C987', icon: 'sparkle' } },
+  { name: 'The Nail Room', strip: '/strips/nails.jpg', reward: 'Free nail art', member: 'Fleur', total: 5, filled: 2, design: { bg: '#F6E7EC', fg: '#4A2638', filled: '#C2185B', icon: 'sparkle', patternOpacity: 0.2 } },
+  { name: 'Press Juicery', strip: '/strips/juice.jpg', reward: 'Free blend', member: 'Milan', total: 5, filled: 3, design: { bg: '#0E5C4A', fg: '#F2FFF9', filled: '#7BE495', icon: 'droplet', patternOpacity: 0.16 } },
+  { name: 'Wild Stem', strip: '/strips/flowers.jpg', reward: 'Free bouquet', member: 'Julia', total: 6, filled: 4, design: { bg: '#1E3A2B', fg: '#F6FFF9', filled: '#F2789F', icon: 'flower', patternOpacity: 0.15 } },
+  { name: 'Pootjes', strip: '/strips/pets.jpg', reward: 'Free treat bag', member: 'Sem', total: 6, filled: 3, design: { bg: '#26384A', fg: '#F2F8FF', filled: '#F5A623', icon: 'paw' } },
+  { name: 'Lumière Salon', strip: '/strips/salon.jpg', reward: 'Free add-on', member: 'Anna', total: 5, filled: 3, design: { bg: '#3B2436', fg: '#FBF2F7', filled: '#D9A3B8', icon: 'scissors' } },
+  { name: 'Cadeautje', strip: '/strips/gifts.jpg', reward: '€5 off', member: 'Tess', total: 6, filled: 5, design: { bg: '#5C1A28', fg: '#FFF4F0', filled: '#E8C46A', icon: 'gift' } },
+  { name: 'Forno', strip: '/strips/pizza.jpg', reward: 'Free dessert', member: 'Luuk', total: 5, filled: 3, design: { bg: '#1B1D2A', fg: '#F4F1EA', filled: '#D4AF6A', icon: 'star', badge: 'outline' } },
 ]
