@@ -16,7 +16,7 @@ const STAMPS = 6
 // card is.
 const TICK = 750
 const STACK = ['The Barbers', 'Verve Gym', 'Gelato Bianco', 'Koffie & Co'].map(n => TEMPLATE_SHOWCASE.find(t => t.name === n)!)
-const SCRIPT: { scene: 'home' | 'stack' | 'pass'; filled: number; tap?: boolean; banner?: boolean }[] = [
+const SCRIPT: { scene: 'home' | 'stack' | 'pass'; filled: number; tap?: boolean }[] = [
   { scene: 'home', filled: 0 },
   { scene: 'home', filled: 0 },
   { scene: 'home', filled: 0, tap: true },
@@ -25,10 +25,10 @@ const SCRIPT: { scene: 'home' | 'stack' | 'pass'; filled: number; tap?: boolean;
   { scene: 'stack', filled: 0, tap: true },
   { scene: 'pass', filled: 0 },
   ...Array.from({ length: STAMPS }, (_, i) => ({ scene: 'pass' as const, filled: i + 1 })),
-  { scene: 'pass', filled: STAMPS, banner: true },
-  { scene: 'pass', filled: STAMPS, banner: true },
-  { scene: 'pass', filled: STAMPS, banner: true },
-  { scene: 'pass', filled: STAMPS, banner: true },
+  { scene: 'pass', filled: STAMPS },
+  { scene: 'pass', filled: STAMPS },
+  { scene: 'pass', filled: STAMPS },
+  { scene: 'pass', filled: STAMPS },
 ]
 
 export default function Hero() {
@@ -129,14 +129,17 @@ export default function Hero() {
                     </motion.div>
                   </AnimatePresence>
 
-                  {/* Reward banner dropping in over the screen */}
-                  <AnimatePresence>
-                    {frame.banner && (
+                  {/* Lock-screen style banner over the screen: one per stamp as
+                      it lands, then the reward. Keyed by stamp count so each new
+                      stamp drops a fresh banner in. */}
+                  <AnimatePresence mode="wait">
+                    {frame.scene === 'pass' && filled > 0 && (
                       <motion.div
+                        key={full ? 'reward' : `stamp-${filled}`}
                         initial={{ y: '-120%', opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
-                        exit={{ y: '-120%', opacity: 0 }}
-                        transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+                        exit={{ y: '-120%', opacity: 0, transition: { duration: 0.18 } }}
+                        transition={{ type: 'spring', stiffness: 320, damping: 28 }}
                         className="absolute inset-x-[3.5%] top-[2.2%] z-40 flex gap-[3cqw] rounded-[5cqw] bg-white/95 p-[3.4cqw] text-forest shadow-[0_3cqw_8cqw_-2cqw_rgba(0,0,0,0.5)] backdrop-blur"
                       >
                         <span className="grid h-[10cqw] w-[10cqw] shrink-0 place-items-center rounded-[2.6cqw] bg-forest font-serif text-[5cqw] text-cream">B</span>
@@ -145,36 +148,25 @@ export default function Hero() {
                             <span className="font-semibold text-forest">Café Bloom</span>
                             <span>now</span>
                           </span>
-                          <span className="block text-[3.8cqw] font-semibold">🎉 Your free coffee is ready</span>
-                          <span className="block text-[3.4cqw] text-muted">Show this card at the counter.</span>
+                          {full ? (
+                            <>
+                              <span className="block text-[3.8cqw] font-semibold">🎉 Your free coffee is ready</span>
+                              <span className="block text-[3.4cqw] text-muted">Show this card at the counter.</span>
+                            </>
+                          ) : (
+                            <>
+                              <span className="block text-[3.8cqw] font-semibold">☕ Stamp added · {filled} of {STAMPS}</span>
+                              <span className="block text-[3.4cqw] text-muted">
+                                {STAMPS - filled} more to a free coffee.
+                              </span>
+                            </>
+                          )}
                         </span>
                       </motion.div>
                     )}
                   </AnimatePresence>
                 </Phone>
             </motion.div>
-          </div>
-
-          {/* Floating chip: each stamp as it lands */}
-          <div className="absolute left-0 top-[34%] z-20 lg:-left-10">
-            <AnimatePresence mode="wait">
-              {frame.scene === 'pass' && filled > 0 && !full && (
-                <motion.div
-                  key={filled}
-                  initial={{ opacity: 0, x: -16, scale: 0.9 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-                  className="flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 shadow-[0_16px_40px_-16px_rgba(13,28,19,0.35)]"
-                >
-                  <span className="grid h-8 w-8 place-items-center rounded-full bg-gold/20 text-[15px]">☕</span>
-                  <span className="text-[13px] leading-tight">
-                    <span className="block font-bold text-forest">+1 stamp</span>
-                    <span className="text-muted">{filled} of {STAMPS}</span>
-                  </span>
-                </motion.div>
-              )}
-            </AnimatePresence>
           </div>
 
         </div>
