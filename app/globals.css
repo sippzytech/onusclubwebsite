@@ -21,7 +21,18 @@
   --color-slate: #3d4e36;
   --color-accent: #B0894F;
 
-  --font-serif: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+  /* 2026 redesign tokens */
+  --color-forest: #14271C;
+  --color-ink: #0d1c13;
+  --color-cream: #F4F1E9;
+  --color-gold: #B0894F;
+  --color-goldsoft: #EFE4D0;
+  --color-sage: #E6EBDF;
+  --color-mint: #D6E6CF;
+  --color-muted: #5f6b58;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-fraunces), 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
   --font-lato: 'Lato', ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   --radius-card: 16px;
@@ -144,4 +155,21 @@ body {
     text-align: center !important;
     align-items: center !important;
   }
+}
+
+/* ── 2026 redesign ──────────────────────────────────────────── */
+body {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Infinite marquee: content is rendered twice, so -50% is one full loop. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
 }

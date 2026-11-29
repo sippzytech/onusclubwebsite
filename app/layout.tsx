@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Lato, Fraunces } from 'next/font/google'
+import { Lato, Fraunces, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 
 const lato = Lato({
@@ -9,9 +9,19 @@ const lato = Lato({
   display: 'swap',
 })
 
+// Main face for the 2026 redesign: friendly, rounded, confident at heavy
+// weights. Lato stays loaded for the legal pages, which still reference it.
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-jakarta',
+  display: 'swap',
+})
+
 const fraunces = Fraunces({
   subsets: ['latin'],
   weight: ['400', '600'],
+  style: ['normal', 'italic'],
   variable: '--font-fraunces',
   display: 'swap',
 })
@@ -34,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${lato.variable} ${fraunces.variable}`}>
+    <html lang="en" className={`${lato.variable} ${jakarta.variable} ${fraunces.variable}`}>
       <body suppressHydrationWarning>{children}</body>
     </html>
   )

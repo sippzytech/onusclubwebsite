@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Backend repo cloned alongside for local dev; not part of this site.
+    "OnUsClub-backend/**",
   ]),
 ]);
 

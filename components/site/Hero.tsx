@@ -1,0 +1,138 @@
+'use client'
+
+import { AnimatePresence, motion } from 'motion/react'
+import { Phone } from './Phone'
+import { WalletScreen } from './Screens'
+import { ButtonLink, Eyebrow, Headline, useTicker } from './primitives'
+import { SIGNUP_URL } from '@/lib/site'
+
+const STAMPS = 6
+// 0..6 stamps, then two beats holding the full card before it resets.
+const FRAMES = STAMPS + 3
+
+export default function Hero() {
+  const t = useTicker(FRAMES, 1300, STAMPS - 2)
+  const filled = Math.min(t, STAMPS)
+  const full = filled === STAMPS
+
+  return (
+    <section className="relative overflow-hidden bg-cream pb-20 pt-32 sm:pt-36 lg:pb-28">
+      {/* Soft background: a warm glow and one hand-drawn loop, Tellet-style */}
+      <div aria-hidden className="pointer-events-none absolute -right-40 top-10 h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(176,137,79,0.18),transparent_65%)]" />
+      <svg aria-hidden viewBox="0 0 1200 600" className="pointer-events-none absolute inset-x-0 top-24 w-full opacity-[0.07]" fill="none">
+        <motion.path
+          d="M-40 420 C 180 120, 360 640, 560 330 S 900 60, 1240 300"
+          stroke="#14271C"
+          strokeWidth="22"
+          strokeLinecap="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
+        />
+      </svg>
+
+      <div className="relative mx-auto grid max-w-[1180px] items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
+        <div className="text-center lg:text-left">
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+            <Eyebrow>Loyalty cards for Apple &amp; Google Wallet</Eyebrow>
+          </motion.div>
+          <Headline
+            as="h1"
+            text="The next one’s *on us.*"
+            className="mt-6 text-[clamp(48px,8vw,96px)] font-extrabold leading-[0.98] tracking-[-0.035em] text-forest"
+          />
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.35 }}
+            className="mx-auto mt-6 max-w-[520px] text-[18px] leading-relaxed text-muted lg:mx-0 sm:text-[20px]"
+          >
+            A digital stamp card your customers keep in their phone’s wallet. No app to download, no paper to lose,
+            and a gentle nudge that brings them back.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.5 }}
+            className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start"
+          >
+            <ButtonLink href={SIGNUP_URL}>Start free</ButtonLink>
+            <ButtonLink href="#demo" variant="ghost">Book a 10-minute demo</ButtonLink>
+          </motion.div>
+          <motion.ul
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.7 }}
+            className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14px] text-muted lg:justify-start"
+          >
+            {['No app for your customers', 'Live in about 10 minutes', 'No card needed to start'].map(s => (
+              <li key={s} className="flex items-center gap-2">
+                <span className="grid h-4 w-4 place-items-center rounded-full bg-forest text-[9px] text-cream">✓</span>
+                {s}
+              </li>
+            ))}
+          </motion.ul>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-[420px]">
+          <motion.div
+            initial={{ opacity: 0, y: 60, rotate: 4 }}
+            animate={{ opacity: 1, y: 0, rotate: 0 }}
+            transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 mx-auto w-[68%] min-w-[230px] max-w-[300px]"
+          >
+            <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}>
+              <Phone>
+                <WalletScreen filled={filled} total={STAMPS} />
+              </Phone>
+            </motion.div>
+          </motion.div>
+
+          {/* Floating chip: each stamp as it lands */}
+          <div className="absolute left-0 top-[30%] z-20 sm:-left-6">
+            <AnimatePresence mode="wait">
+              {filled > 0 && !full && (
+                <motion.div
+                  key={filled}
+                  initial={{ opacity: 0, x: -16, scale: 0.9 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+                  className="flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 shadow-[0_16px_40px_-16px_rgba(13,28,19,0.35)]"
+                >
+                  <span className="grid h-8 w-8 place-items-center rounded-full bg-gold/20 text-[15px]">☕</span>
+                  <span className="text-[13px] leading-tight">
+                    <span className="block font-bold text-forest">+1 stamp</span>
+                    <span className="text-muted">{filled} of {STAMPS}</span>
+                  </span>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Floating notification: when the card fills */}
+          <div className="absolute bottom-[14%] right-0 z-20 w-[230px] sm:-right-8">
+            <AnimatePresence>
+              {full && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                  className="rounded-2xl bg-forest/95 p-3.5 text-cream shadow-[0_20px_50px_-20px_rgba(13,28,19,0.7)] backdrop-blur"
+                >
+                  <div className="flex items-center justify-between text-[12px] text-cream/60">
+                    <span className="font-semibold text-cream">Café Bloom</span>
+                    <span>now</span>
+                  </div>
+                  <div className="mt-1 text-[14px] font-semibold">Your free coffee is ready 🎉</div>
+                  <div className="text-[13px] text-cream/75">Show this card at the counter.</div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
