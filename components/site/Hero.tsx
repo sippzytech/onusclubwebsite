@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from 'motion/react'
 import { Phone } from './Phone'
+import { EndlessWave } from './EndlessWave'
 import { HomeScreen, WalletScreen, WalletStackScreen } from './Screens'
 import { ButtonLink, Eyebrow, Headline, useTicker } from './primitives'
 import { SIGNUP_URL, TEMPLATE_SHOWCASE } from '@/lib/site'
@@ -40,19 +41,11 @@ export default function Hero() {
 
   return (
     <section className="relative overflow-hidden bg-cream pt-32 sm:pt-36">
-      {/* Soft background: a warm glow and one hand-drawn loop, Tellet-style */}
+      {/* Soft background: a warm glow and flowing waves */}
       <div aria-hidden className="pointer-events-none absolute -right-40 top-10 h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(176,137,79,0.18),transparent_65%)]" />
-      <svg aria-hidden viewBox="0 0 1200 600" className="pointer-events-none absolute inset-x-0 top-24 w-full opacity-[0.07]" fill="none">
-        <motion.path
-          d="M-40 420 C 180 120, 360 640, 560 330 S 900 60, 1240 300"
-          stroke="#14271C"
-          strokeWidth="22"
-          strokeLinecap="round"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
-        />
-      </svg>
+      {/* Two endless waves at different heights, speeds and directions */}
+      <EndlessWave color="#14271C" className="top-[34%] h-[300px] opacity-[0.06]" strokeWidth={40} duration={22} />
+      <EndlessWave color="#B0894F" className="top-[58%] h-[220px] opacity-[0.12]" strokeWidth={26} duration={16} reverse />
 
       <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 px-5 sm:px-8 lg:min-h-[calc(100svh-9rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
         <div className="text-center lg:pb-24 lg:text-left">

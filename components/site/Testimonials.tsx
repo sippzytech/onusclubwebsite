@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'motion/react'
 import { Headline, Reveal } from './primitives'
+import { EndlessWave } from './EndlessWave'
 import { TESTIMONIALS } from '@/lib/site'
 
 // Tellet-style quote carousel: one large speech-bubble card at a time on a
@@ -51,21 +52,8 @@ export default function Testimonials() {
 
   return (
     <section className="relative overflow-hidden bg-forest py-24 text-cream sm:py-32">
-      {/* Endless wave behind the card: one continuous line two screens wide
-          that slides left by half its width, which is a whole number of wave
-          periods, so the loop restarts without a visible jump. */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-[320px] -translate-y-1/2 opacity-[0.08]">
-        <motion.svg
-          viewBox="0 0 2400 300"
-          preserveAspectRatio="none"
-          className="h-full w-[200%] overflow-visible"
-          fill="none"
-          animate={{ x: ['0%', '-50%'] }}
-          transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
-        >
-          <path d="M-300 150 C -200 280, -100 280, 0 150 C 100 20, 200 20, 300 150 C 400 280, 500 280, 600 150 C 700 20, 800 20, 900 150 C 1000 280, 1100 280, 1200 150 C 1300 20, 1400 20, 1500 150 C 1600 280, 1700 280, 1800 150 C 1900 20, 2000 20, 2100 150 C 2200 280, 2300 280, 2400 150 C 2500 20, 2600 20, 2700 150" stroke="#F4F1E9" strokeWidth="48" vectorEffect="non-scaling-stroke" />
-        </motion.svg>
-      </div>
+      {/* Endless wave behind the card */}
+      <EndlessWave color="#F4F1E9" className="top-1/2 h-[320px] -translate-y-1/2 opacity-[0.08]" />
 
       <div className="relative mx-auto max-w-[1000px] px-5 sm:px-8">
         <div className="text-center">
