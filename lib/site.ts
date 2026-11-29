@@ -32,7 +32,7 @@ export const VIDEOS: Record<'signup' | 'wallet' | 'scanner', { src: string | nul
 export const STORY_STEPS = [
   {
     eyebrow: '01 · Scan',
-    title: 'They scan your QR at the counter.',
+    title: 'Customers scan your QR at the counter.',
     body: 'A short form, thirty seconds. No app to download and no account to create.',
   },
   {
