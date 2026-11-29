@@ -8,8 +8,8 @@ import { cn } from '@/lib/utils'
 // The café owner's dashboard, drawn as a browser window. Every tile mirrors
 // something the real dashboard shows (OnUsClub-backend/apps/web/src/app/
 // dashboard: Overview stats and activity feed, Analytics trend, busiest
-// hours, new vs returning, customer segments). The figures are example data,
-// labelled as such in the window.
+// hours, new vs returning, customer segments). The figures are illustrative,
+// as in a product screenshot.
 
 const STATS = [
   { label: 'Active members', value: 248, prefix: '', suffix: '', note: '+31 this month' },
@@ -117,10 +117,9 @@ export default function DashboardShowcase() {
               <span className="flex gap-1.5">
                 {['#ff5f57', '#febc2e', '#28c840'].map(c => <span key={c} className="h-3 w-3 rounded-full" style={{ background: c }} />)}
               </span>
-              <span className="mx-auto flex items-center gap-2 rounded-full bg-white px-4 py-1 text-[12px] text-muted ring-1 ring-forest/10">
+              <span className="mx-auto flex -translate-x-[22px] items-center gap-2 rounded-full bg-white px-4 py-1 text-[12px] text-muted ring-1 ring-forest/10">
                 <span aria-hidden>🔒</span> app.onusclub.com/dashboard
               </span>
-              <span className="hidden rounded-full bg-gold/15 px-2.5 py-1 text-[11px] font-semibold text-[#8a6430] sm:inline">Example data</span>
             </div>
 
             <div className="grid gap-4 bg-[#fbfaf7] p-4 sm:p-6">
