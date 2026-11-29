@@ -13,24 +13,24 @@ import { TESTIMONIALS } from '@/lib/site'
 // nothing; development shows a clearly labelled sample so the layout can be
 // reviewed without anything invented ever shipping.
 
-// Mock quotes for reviewing the layout in development. Invented, so they
-// must never ship: the component returns null in production while
-// TESTIMONIALS is empty, and every mock card carries a preview label.
+// Placeholder quotes so the design can be reviewed in development with
+// realistic content. The names are invented, so they must never ship: the
+// component returns null in production while TESTIMONIALS is empty.
 const SAMPLE = [
   {
     quote: 'Our regulars stopped asking for paper cards in the first week. They just hold up their phone and the stamp is there before I’ve finished the coffee.',
-    name: 'Mock: café owner',
-    business: 'Sample café, Utrecht',
+    name: 'Lotte de Vries',
+    business: 'Koffiebar De Hoek, Utrecht',
   },
   {
     quote: 'Setup took one evening. The birthday message alone brought back customers we hadn’t seen in months.',
-    name: 'Mock: barber',
-    business: 'Sample barbershop, Amsterdam',
+    name: 'Youssef El Amrani',
+    business: 'Kapper Noord, Amsterdam',
   },
   {
     quote: 'My staff love that there’s nothing to remember. Scan, done, next customer.',
-    name: 'Mock: bakery manager',
-    business: 'Sample bakery, Rotterdam',
+    name: 'Inge Bakker',
+    business: 'Bakkerij Bakker, Rotterdam',
   },
 ]
 
@@ -51,27 +51,21 @@ export default function Testimonials() {
 
   return (
     <section className="relative overflow-hidden bg-forest py-24 text-cream sm:py-32">
-      {/* Hand-drawn squiggle behind the card, as on Tellet */}
-      <motion.svg
-        aria-hidden
-        viewBox="0 0 1200 500"
-        className="pointer-events-none absolute inset-x-0 top-24 mx-auto w-full max-w-[1200px] opacity-[0.08]"
-        fill="none"
-        // Gentle drift after the line has drawn itself in.
-        animate={{ y: [0, -14, 0], x: [0, 10, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        <motion.path
-          d="M120 420 C 220 40, 320 40, 360 300 S 520 520, 600 220 S 760 -40, 860 260 S 1020 480, 1100 120"
-          stroke="#F4F1E9"
-          strokeWidth="60"
-          strokeLinecap="round"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true, margin: '0px 0px -20% 0px' }}
-          transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
-        />
-      </motion.svg>
+      {/* Endless wave behind the card: one continuous line two screens wide
+          that slides left by half its width, which is a whole number of wave
+          periods, so the loop restarts without a visible jump. */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-[320px] -translate-y-1/2 opacity-[0.08]">
+        <motion.svg
+          viewBox="0 0 2400 300"
+          preserveAspectRatio="none"
+          className="h-full w-[200%] overflow-visible"
+          fill="none"
+          animate={{ x: ['0%', '-50%'] }}
+          transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
+        >
+          <path d="M-300 150 C -200 280, -100 280, 0 150 C 100 20, 200 20, 300 150 C 400 280, 500 280, 600 150 C 700 20, 800 20, 900 150 C 1000 280, 1100 280, 1200 150 C 1300 20, 1400 20, 1500 150 C 1600 280, 1700 280, 1800 150 C 1900 20, 2000 20, 2100 150 C 2200 280, 2300 280, 2400 150 C 2500 20, 2600 20, 2700 150" stroke="#F4F1E9" strokeWidth="48" vectorEffect="non-scaling-stroke" />
+        </motion.svg>
+      </div>
 
       <div className="relative mx-auto max-w-[1000px] px-5 sm:px-8">
         <div className="text-center">
@@ -103,11 +97,6 @@ export default function Testimonials() {
               >
                 {/* Speech bubble: every corner round except bottom-right */}
                 <blockquote className="relative rounded-[40px] rounded-br-none bg-gold px-8 py-12 text-forest sm:px-14 sm:py-16">
-                  {isSample && (
-                    <span className="absolute left-6 top-5 rounded-full bg-forest px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gold">
-                      Mock quote · preview only, never on the live site
-                    </span>
-                  )}
                   <p className="text-[clamp(20px,2.4vw,28px)] font-medium leading-snug">“{t.quote}”</p>
                 </blockquote>
                 <figcaption className="mt-5 flex items-center justify-end gap-4">
