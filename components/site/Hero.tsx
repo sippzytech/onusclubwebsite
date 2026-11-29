@@ -2,17 +2,35 @@
 
 import { AnimatePresence, motion } from 'motion/react'
 import { Phone } from './Phone'
-import { WalletScreen } from './Screens'
+import { HomeScreen, WalletScreen } from './Screens'
 import { ButtonLink, Eyebrow, Headline, useTicker } from './primitives'
 import { SIGNUP_URL } from '@/lib/site'
 
 const STAMPS = 6
-// 0..6 stamps, then two beats holding the full card before it resets.
-const FRAMES = STAMPS + 3
+
+// The hero phone plays a short story on a loop, after Perkstar's "Customise
+// everything" clip, built in code with our own pass:
+//   home screen → tap Wallet → pass opens → stamps fill → reward banner.
+// One tick is TICK ms; each frame says which scene shows and how full the
+// card is.
+const TICK = 750
+const SCRIPT: { scene: 'home' | 'pass'; filled: number; tap?: boolean; banner?: boolean }[] = [
+  { scene: 'home', filled: 0 },
+  { scene: 'home', filled: 0 },
+  { scene: 'home', filled: 0, tap: true },
+  { scene: 'pass', filled: 0 },
+  ...Array.from({ length: STAMPS }, (_, i) => ({ scene: 'pass' as const, filled: i + 1 })),
+  { scene: 'pass', filled: STAMPS, banner: true },
+  { scene: 'pass', filled: STAMPS, banner: true },
+  { scene: 'pass', filled: STAMPS, banner: true },
+  { scene: 'pass', filled: STAMPS, banner: true },
+]
 
 export default function Hero() {
-  const t = useTicker(FRAMES, 1300, STAMPS - 2)
-  const filled = Math.min(t, STAMPS)
+  // Reduced motion holds a calm frame: the pass, part-filled.
+  const t = useTicker(SCRIPT.length, TICK, 7)
+  const frame = SCRIPT[t]
+  const filled = frame.filled
   const full = filled === STAMPS
 
   return (
@@ -77,21 +95,65 @@ export default function Hero() {
         {/* A big phone that runs off the bottom of the hero, Tellet-style:
             the column has a fixed height and the section clips the rest. */}
         <div className="relative mx-auto h-[440px] w-full max-w-[480px] sm:h-[520px] lg:h-full lg:min-h-[560px] lg:self-stretch">
-          <motion.div
-            initial={{ opacity: 0, y: 120 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-1/2 top-0 z-10 w-[300px] -translate-x-1/2 sm:w-[340px] lg:w-[400px]"
-          >
-            <Phone>
-              <WalletScreen filled={filled} total={STAMPS} />
-            </Phone>
-          </motion.div>
+          <div className="absolute left-1/2 top-0 z-10 w-[300px] -translate-x-1/2 [perspective:1600px] sm:w-[340px] lg:w-[400px]">
+            <motion.div
+              initial={{ opacity: 0, y: 140, rotateX: 28, rotateZ: -4 }}
+              animate={{ opacity: 1, y: 0, rotateX: 14, rotateY: -10, rotateZ: -7 }}
+              transition={{ duration: 1.2, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformStyle: 'preserve-3d' }}
+            >
+              {/* Slow drift so the tilted phone feels alive */}
+              <motion.div
+                animate={{ rotateY: [0, 6, 0], rotateX: [0, -3, 0] }}
+                transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <Phone>
+                  <AnimatePresence initial={false}>
+                    <motion.div
+                      key={frame.scene}
+                      className="absolute inset-0"
+                      // The pass zooms open from roughly where the Wallet icon sits.
+                      style={{ transformOrigin: '22% 42%' }}
+                      initial={frame.scene === 'pass' ? { scale: 0.18, opacity: 0, borderRadius: 40 } : { opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1, borderRadius: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      {frame.scene === 'home' ? <HomeScreen tapWallet={!!frame.tap} /> : <WalletScreen filled={filled} total={STAMPS} />}
+                    </motion.div>
+                  </AnimatePresence>
+
+                  {/* Reward banner dropping in over the screen */}
+                  <AnimatePresence>
+                    {frame.banner && (
+                      <motion.div
+                        initial={{ y: '-120%', opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        exit={{ y: '-120%', opacity: 0 }}
+                        transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+                        className="absolute inset-x-[3.5%] top-[2.2%] z-40 flex gap-[3cqw] rounded-[5cqw] bg-white/95 p-[3.4cqw] text-forest shadow-[0_3cqw_8cqw_-2cqw_rgba(0,0,0,0.5)] backdrop-blur"
+                      >
+                        <span className="grid h-[10cqw] w-[10cqw] shrink-0 place-items-center rounded-[2.6cqw] bg-forest font-serif text-[5cqw] text-cream">B</span>
+                        <span className="min-w-0 leading-snug">
+                          <span className="flex justify-between text-[3.4cqw] text-muted">
+                            <span className="font-semibold text-forest">Café Bloom</span>
+                            <span>now</span>
+                          </span>
+                          <span className="block text-[3.8cqw] font-semibold">🎉 Your free coffee is ready</span>
+                          <span className="block text-[3.4cqw] text-muted">Show this card at the counter.</span>
+                        </span>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </Phone>
+              </motion.div>
+            </motion.div>
+          </div>
 
           {/* Floating chip: each stamp as it lands */}
           <div className="absolute left-0 top-[34%] z-20 lg:-left-10">
             <AnimatePresence mode="wait">
-              {filled > 0 && !full && (
+              {frame.scene === 'pass' && filled > 0 && !full && (
                 <motion.div
                   key={filled}
                   initial={{ opacity: 0, x: -16, scale: 0.9 }}
@@ -110,30 +172,6 @@ export default function Hero() {
             </AnimatePresence>
           </div>
 
-          {/* Floating notification: when the card fills */}
-          <div className="absolute right-0 top-[60%] z-20 w-[260px] lg:-right-10">
-            <AnimatePresence>
-              {full && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 10 }}
-                  transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-                  className="flex gap-3 rounded-[18px] bg-white/95 p-3 text-forest shadow-[0_20px_50px_-20px_rgba(13,28,19,0.45)] ring-1 ring-forest/5 backdrop-blur"
-                >
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-forest font-serif text-[16px] text-cream">B</span>
-                  <span className="min-w-0">
-                    <span className="flex items-center justify-between text-[12px] text-muted">
-                      <span className="font-semibold text-forest">Café Bloom</span>
-                      <span>now</span>
-                    </span>
-                    <span className="mt-0.5 block text-[14px] font-semibold">Your free coffee is ready 🎉</span>
-                    <span className="block text-[13px] text-muted">Show this card at the counter.</span>
-                  </span>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
         </div>
       </div>
     </section>

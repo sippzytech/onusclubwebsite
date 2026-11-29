@@ -281,3 +281,65 @@ export function LockScreen({ title, body }: { title: string; body: string }) {
     </div>
   )
 }
+
+// An iOS home screen for the hero sequence. `tapWallet` shows the press
+// ripple on the Wallet icon just before the app opens.
+const APPS: { label: string; bg: string; glyph: string }[] = [
+  { label: 'Messages', bg: 'linear-gradient(#5df27a,#1fc24a)', glyph: '💬' },
+  { label: 'Calendar', bg: '#ffffff', glyph: '14' },
+  { label: 'Photos', bg: '#ffffff', glyph: '🌼' },
+  { label: 'Camera', bg: 'linear-gradient(#d9d9de,#9a9aa2)', glyph: '📷' },
+  { label: 'Maps', bg: 'linear-gradient(#bfe6a9,#74c1f2)', glyph: '📍' },
+  { label: 'Weather', bg: 'linear-gradient(#4aa8ff,#1d6fe0)', glyph: '⛅' },
+  { label: 'Clock', bg: '#111111', glyph: '🕘' },
+  { label: 'Notes', bg: 'linear-gradient(#fff7c2,#ffd84d)', glyph: '📝' },
+]
+
+export function HomeScreen({ tapWallet }: { tapWallet: boolean }) {
+  return (
+    <div className="relative flex h-full flex-col bg-[radial-gradient(130%_90%_at_20%_0%,#3d7a5a_0%,#1c3b2b_45%,#0c1a12_100%)] text-white">
+      <StatusBar dark />
+      <div className="grid grid-cols-4 gap-x-[5cqw] gap-y-[5cqw] px-[7cqw] pt-[4cqw]">
+        {APPS.map(a => (
+          <div key={a.label} className="flex flex-col items-center gap-[1.4cqw]">
+            <div
+              className={cn('grid aspect-square w-full place-items-center rounded-[4.4cqw] text-[7cqw] shadow-[0_1cqw_2cqw_rgba(0,0,0,0.25)]', a.label === 'Calendar' && 'font-semibold text-[#e5383b]')}
+              style={{ background: a.bg }}
+            >
+              {a.glyph}
+            </div>
+            <span className="text-[2.9cqw] text-white/90">{a.label}</span>
+          </div>
+        ))}
+        {/* Wallet: black tile with stacked cards, the one that gets tapped */}
+        <div className="flex flex-col items-center gap-[1.4cqw]">
+          <motion.div
+            animate={tapWallet ? { scale: [1, 0.86, 1] } : { scale: 1 }}
+            transition={{ duration: 0.35 }}
+            className="relative grid aspect-square w-full place-items-center overflow-hidden rounded-[4.4cqw] bg-black shadow-[0_1cqw_2cqw_rgba(0,0,0,0.25)]"
+          >
+            <div className="absolute left-[16%] top-[22%] h-[18%] w-[68%] rounded-[1cqw] bg-[#3a86ff]" />
+            <div className="absolute left-[16%] top-[34%] h-[18%] w-[68%] rounded-[1cqw] bg-[#ffbe0b]" />
+            <div className="absolute left-[16%] top-[46%] h-[18%] w-[68%] rounded-[1cqw] bg-[#2f6b4c]" />
+            <div className="absolute left-[16%] top-[58%] h-[24%] w-[68%] rounded-[1cqw] bg-[#ef476f]" />
+            {tapWallet && (
+              <motion.span
+                className="absolute inset-0 rounded-[4.4cqw] bg-white"
+                initial={{ opacity: 0.5 }}
+                animate={{ opacity: 0 }}
+                transition={{ duration: 0.5 }}
+              />
+            )}
+          </motion.div>
+          <span className="text-[2.9cqw] text-white/90">Wallet</span>
+        </div>
+      </div>
+      {/* Dock */}
+      <div className="mx-[4cqw] mt-auto mb-[6cqw] grid grid-cols-4 gap-[5cqw] rounded-[7cqw] bg-white/15 p-[3.4cqw] backdrop-blur-md">
+        {['📞', '🧭', '✉️', '🎵'].map(g => (
+          <div key={g} className="grid aspect-square place-items-center rounded-[4.4cqw] bg-white/90 text-[7cqw]">{g}</div>
+        ))}
+      </div>
+    </div>
+  )
+}
