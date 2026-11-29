@@ -6,14 +6,17 @@ import { cn } from '@/lib/utils'
 
 // Counts 0..length-1 on a timer, forever. Holds at `still` for visitors who
 // prefer reduced motion, so looping demos become a single calm frame.
-export function useTicker(length: number, ms: number, still = length - 1) {
+// `ms` is either one interval for every step or a list with one duration per
+// step, for sequences where some beats should linger longer than others.
+export function useTicker(length: number, ms: number | readonly number[], still = length - 1) {
   const reduce = useReducedMotion()
   const [i, setI] = useState(0)
+  const wait = typeof ms === 'number' ? ms : ms[i % ms.length]
   useEffect(() => {
     if (reduce) return
-    const id = setInterval(() => setI(n => (n + 1) % length), ms)
-    return () => clearInterval(id)
-  }, [length, ms, reduce])
+    const id = setTimeout(() => setI(n => (n + 1) % length), wait)
+    return () => clearTimeout(id)
+  }, [i, length, wait, reduce])
   return reduce ? still : i
 }
 

@@ -201,7 +201,7 @@ export function WalletPass({
                         initial={{ scale: 0.3, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
                         exit={{ scale: 0.6, opacity: 0 }}
-                        transition={{ type: 'spring', stiffness: 420, damping: 18 }}
+                        transition={{ type: 'spring', stiffness: 220, damping: 16 }}
                         className="absolute inset-0 grid place-items-center rounded-full"
                         style={
                           design.badge === 'outline'

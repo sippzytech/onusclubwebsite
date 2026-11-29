@@ -13,28 +13,24 @@ const STAMPS = 6
 // everything" clip, built in code with our own passes:
 //   home screen → tap Wallet → the stack of loyalty cards → tap Café Bloom →
 //   pass opens → stamps fill → reward banner.
-// One tick is TICK ms; each frame says which scene shows and how full the
-// card is.
-const TICK = 750
+// Each frame says which scene shows, how full the card is, and how long it
+// stays. Stamps linger long enough to read their banner; the reward lingers
+// longest.
 const STACK = ['The Barbers', 'Verve Gym', 'Gelato Bianco', 'Koffie & Co'].map(n => TEMPLATE_SHOWCASE.find(t => t.name === n)!)
-const SCRIPT: { scene: 'home' | 'stack' | 'pass'; filled: number; tap?: boolean }[] = [
-  { scene: 'home', filled: 0 },
-  { scene: 'home', filled: 0 },
-  { scene: 'home', filled: 0, tap: true },
-  { scene: 'stack', filled: 0 },
-  { scene: 'stack', filled: 0 },
-  { scene: 'stack', filled: 0, tap: true },
-  { scene: 'pass', filled: 0 },
-  ...Array.from({ length: STAMPS }, (_, i) => ({ scene: 'pass' as const, filled: i + 1 })),
-  { scene: 'pass', filled: STAMPS },
-  { scene: 'pass', filled: STAMPS },
-  { scene: 'pass', filled: STAMPS },
-  { scene: 'pass', filled: STAMPS },
+const SCRIPT: { scene: 'home' | 'stack' | 'pass'; filled: number; tap?: boolean; ms: number }[] = [
+  { scene: 'home', filled: 0, ms: 1400 },
+  { scene: 'home', filled: 0, tap: true, ms: 700 },
+  { scene: 'stack', filled: 0, ms: 1600 },
+  { scene: 'stack', filled: 0, tap: true, ms: 700 },
+  { scene: 'pass', filled: 0, ms: 1400 },
+  ...Array.from({ length: STAMPS }, (_, i) => ({ scene: 'pass' as const, filled: i + 1, ms: 2100 })),
+  { scene: 'pass', filled: STAMPS, ms: 4200 },
 ]
+const DURATIONS = SCRIPT.map(f => f.ms)
 
 export default function Hero() {
   // Reduced motion holds a calm frame: the pass, part-filled.
-  const t = useTicker(SCRIPT.length, TICK, 10)
+  const t = useTicker(SCRIPT.length, DURATIONS, 8)
   const frame = SCRIPT[t]
   const filled = frame.filled
   const full = filled === STAMPS
@@ -133,8 +129,8 @@ export default function Hero() {
                         key={full ? 'reward' : `stamp-${filled}`}
                         initial={{ y: '-120%', opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
-                        exit={{ y: '-120%', opacity: 0, transition: { duration: 0.18 } }}
-                        transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                        exit={{ y: '-120%', opacity: 0, transition: { duration: 0.35, ease: 'easeIn' } }}
+                        transition={{ type: 'spring', stiffness: 150, damping: 22 }}
                         className="absolute inset-x-[3.5%] top-[2.2%] z-40 flex gap-[3cqw] rounded-[5cqw] bg-white/95 p-[3.4cqw] text-forest shadow-[0_3cqw_8cqw_-2cqw_rgba(0,0,0,0.5)] backdrop-blur"
                       >
                         <span className="grid h-[10cqw] w-[10cqw] shrink-0 place-items-center rounded-[2.6cqw] bg-forest font-serif text-[5cqw] text-cream">B</span>

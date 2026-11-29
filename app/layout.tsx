@@ -18,9 +18,12 @@ const jakarta = Plus_Jakarta_Sans({
   display: 'swap',
 })
 
+// Variable font (no fixed weights): one file per style. Listing fixed
+// weights together with italic made Turbopack fail to resolve the font files
+// ("next/font/google queries have exactly one entry"), which broke the dev
+// server and the Netlify build.
 const fraunces = Fraunces({
   subsets: ['latin'],
-  weight: ['400', '600'],
   style: ['normal', 'italic'],
   variable: '--font-fraunces',
   display: 'swap',
