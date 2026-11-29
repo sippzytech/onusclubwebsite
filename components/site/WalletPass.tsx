@@ -133,6 +133,7 @@ export function WalletPass({
   code = 'KVA6',
   design = CAFE,
   strip,
+  logo,
   className,
 }: {
   filled: number
@@ -144,6 +145,8 @@ export function WalletPass({
   design?: PassDesign
   /** Optional strip photo (public path, ~750×300). Falls back to the pattern. */
   strip?: string
+  /** Letter shown in the logo tile; defaults to the name's first letter. */
+  logo?: string
   className?: string
 }) {
   const perRow = total <= 5 ? total : Math.ceil(total / 2)
@@ -162,7 +165,7 @@ export function WalletPass({
           className="grid h-[9cqw] w-[9cqw] place-items-center rounded-[2cqw] font-serif text-[5cqw]"
           style={{ backgroundColor: design.fg, color: design.bg }}
         >
-          {name[0]}
+          {logo ?? name[0]}
         </div>
         <div className="text-[5.4cqw] font-semibold tracking-tight">{name}</div>
       </div>

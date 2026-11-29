@@ -111,7 +111,7 @@ export default function Hero() {
           </div>
 
           {/* Floating notification: when the card fills */}
-          <div className="absolute right-0 top-[60%] z-20 w-[230px] lg:-right-10">
+          <div className="absolute right-0 top-[60%] z-20 w-[260px] lg:-right-10">
             <AnimatePresence>
               {full && (
                 <motion.div
@@ -119,14 +119,17 @@ export default function Hero() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-                  className="rounded-2xl bg-forest/95 p-3.5 text-cream shadow-[0_20px_50px_-20px_rgba(13,28,19,0.7)] backdrop-blur"
+                  className="flex gap-3 rounded-[18px] bg-white/95 p-3 text-forest shadow-[0_20px_50px_-20px_rgba(13,28,19,0.45)] ring-1 ring-forest/5 backdrop-blur"
                 >
-                  <div className="flex items-center justify-between text-[12px] text-cream/60">
-                    <span className="font-semibold text-cream">Café Bloom</span>
-                    <span>now</span>
-                  </div>
-                  <div className="mt-1 text-[14px] font-semibold">Your free coffee is ready 🎉</div>
-                  <div className="text-[13px] text-cream/75">Show this card at the counter.</div>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-forest font-serif text-[16px] text-cream">B</span>
+                  <span className="min-w-0">
+                    <span className="flex items-center justify-between text-[12px] text-muted">
+                      <span className="font-semibold text-forest">Café Bloom</span>
+                      <span>now</span>
+                    </span>
+                    <span className="mt-0.5 block text-[14px] font-semibold">Your free coffee is ready 🎉</span>
+                    <span className="block text-[13px] text-muted">Show this card at the counter.</span>
+                  </span>
                 </motion.div>
               )}
             </AnimatePresence>

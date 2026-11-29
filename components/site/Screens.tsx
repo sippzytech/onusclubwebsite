@@ -108,7 +108,7 @@ export function WalletScreen({ filled, total = 6, strip = "/strips/cafe-bloom.jp
       </div>
       <div className="relative mt-[6cqw] px-[5%]">
         <div aria-hidden className="absolute inset-x-[10%] inset-y-[8%] rounded-full bg-[#2f6b4c] opacity-60 blur-[10cqw]" />
-        <WalletPass filled={filled} total={total} strip={strip} className="relative" />
+        <WalletPass filled={filled} total={total} strip={strip} logo="B" className="relative" />
       </div>
     </div>
   )
