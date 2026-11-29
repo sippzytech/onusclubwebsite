@@ -173,3 +173,18 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .marquee { animation: none; }
 }
+
+/* Vertical marquee for the card-template columns (content rendered twice). */
+@keyframes marquee-y {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+.marquee-y {
+  animation: marquee-y var(--marquee-duration, 40s) linear infinite;
+}
+.marquee-y-reverse {
+  animation: marquee-y var(--marquee-duration, 40s) linear infinite reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-y, .marquee-y-reverse { animation: none; }
+}

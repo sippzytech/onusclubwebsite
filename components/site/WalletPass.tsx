@@ -1,5 +1,6 @@
 'use client'
 
+import { useId } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { cn } from '@/lib/utils'
 
@@ -9,15 +10,15 @@ import { cn } from '@/lib/utils'
 // templates (OnUsClub-backend/packages/shared/src/card-templates.ts).
 // Sizes are in cqw, so render inside an @container.
 
-export type StampIcon = 'cup' | 'scissors' | 'sparkle' | 'dumbbell' | 'star' | 'droplet' | 'flower' | 'heart'
-export type PassDesign = { bg: string; fg: string; filled: string; icon?: StampIcon; badge?: 'filled' | 'outline' }
+export type StampIcon = 'cup' | 'scissors' | 'sparkle' | 'dumbbell' | 'star' | 'droplet' | 'flower' | 'heart' | 'paw' | 'gift'
+export type PassDesign = { bg: string; fg: string; filled: string; icon?: StampIcon; badge?: 'filled' | 'outline'; patternOpacity?: number }
 
 const CAFE: PassDesign = { bg: '#14271C', fg: '#FFFFFF', filled: '#C8A24A', icon: 'cup' }
 
 // Same glyphs as the product's renderer (packages/shared/src/card-art.ts), so
 // a card on the website matches the pass a customer actually saves.
-function Glyph({ icon, color }: { icon: StampIcon; color: string }) {
-  const g = {
+function glyphPaths(icon: StampIcon, color: string) {
+  return {
     cup: (
       <>
         <path d="M5.5 7h10v6a5 5 0 0 1-10 0z" fill={color} />
@@ -53,8 +54,44 @@ function Glyph({ icon, color }: { icon: StampIcon; color: string }) {
     heart: (
       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill={color} />
     ),
+    paw: (
+      <g fill={color}>
+        <ellipse cx="6.9" cy="8.4" rx="2.05" ry="2.5" /><ellipse cx="10.4" cy="6.5" rx="2.2" ry="2.7" />
+        <ellipse cx="13.9" cy="6.5" rx="2.2" ry="2.7" /><ellipse cx="17.4" cy="8.4" rx="2.05" ry="2.5" />
+        <ellipse cx="12.1" cy="16" rx="5.4" ry="4.4" />
+      </g>
+    ),
+    gift: (
+      <>
+        <circle cx="9.3" cy="5.4" r="2.3" fill="none" stroke={color} strokeWidth="1.7" />
+        <circle cx="14.7" cy="5.4" r="2.3" fill="none" stroke={color} strokeWidth="1.7" />
+        <rect x="2.8" y="8.2" width="18.4" height="3.8" rx="0.9" fill={color} />
+        <rect x="4.4" y="12" width="15.2" height="8.6" rx="1.1" fill={color} />
+      </>
+    ),
   }[icon]
-  return <svg viewBox="0 0 24 24" className="h-[55%] w-[55%]" aria-hidden>{g}</svg>
+}
+
+function Glyph({ icon, color }: { icon: StampIcon; color: string }) {
+  return <svg viewBox="0 0 24 24" className="h-[55%] w-[55%]" aria-hidden>{glyphPaths(icon, color)}</svg>
+}
+
+// The strip background the product draws when a café has no photo: the
+// stamp icon tiled at a slight angle, faint, over the brand colour
+// (`pattern: "icon-tile"` in card-art.ts).
+function IconTile({ icon, color, opacity }: { icon: StampIcon; color: string; opacity: number }) {
+  const id = useId()
+  return (
+    <svg className="absolute inset-0 h-full w-full" aria-hidden>
+      <defs>
+        <pattern id={id} width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+          <g transform="translate(5 5) scale(0.6)">{glyphPaths(icon, color)}</g>
+          <g transform="translate(22 22) scale(0.42)">{glyphPaths(icon, color)}</g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#${id})`} opacity={opacity} />
+    </svg>
+  )
 }
 
 // Deterministic, realistic-looking (not scannable) QR: three finder squares
@@ -137,16 +174,12 @@ export function WalletPass({
         style={
           strip
             ? { backgroundImage: `linear-gradient(rgba(0,0,0,0.28), rgba(0,0,0,0.28)), url(${strip})` }
-            : {
-                backgroundColor: design.bg,
-                backgroundImage: `radial-gradient(${design.fg}1f 1.2px, transparent 1.3px)`,
-                backgroundSize: '4cqw 4cqw',
-                boxShadow: `inset 0 0 0 100cqw ${design.fg}0d`,
-              }
+            : { backgroundColor: design.bg, boxShadow: `inset 0 0 0 100cqw ${design.fg}0d` }
         }
       >
+        {!strip && <IconTile icon={design.icon ?? 'cup'} color={design.fg} opacity={design.patternOpacity ?? 0.14} />}
         {rows.map((row, r) => (
-          <div key={r} className="flex gap-[3cqw]">
+          <div key={r} className="relative flex gap-[3cqw]">
             {row.map(i => {
               const on = i < filled
               return (

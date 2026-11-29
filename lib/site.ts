@@ -155,33 +155,20 @@ export const FAQS = [
   },
 ]
 
-export const CARD_IMAGES = [
-  { src: '/01-cafe.png', alt: 'Café Bloom stamp card' },
-  { src: '/02-barber.png', alt: 'Barber stamp card' },
-  { src: '/03-bakery.png', alt: 'Bakery stamp card' },
-  { src: '/04-gym.png', alt: 'Gym stamp card' },
-  { src: '/05-salon.png', alt: 'Salon stamp card' },
-  { src: '/06-pizza.png', alt: 'Pizzeria stamp card' },
-  { src: '/07-juice.png', alt: 'Juice bar stamp card' },
-  { src: '/08-florist.png', alt: 'Florist stamp card' },
-  { src: '/09-nails.png', alt: 'Nail studio stamp card' },
-  { src: '/10-gelato.png', alt: 'Gelato stamp card' },
-]
-
-// "What people collect" carousel. `design` mirrors the product's card
-// template for that trade; `tint` is the panel behind each card, chosen to
-// contrast with the card's own background colour; `light` marks
-// panels that need dark text. Copy is illustrative of how each kind of
-// business would use a card, not a quote from a customer.
-export const COLLECT_SLIDES = [
-  { label: 'Cafés', design: { bg: '#14271C', fg: '#FFFFFF', filled: '#C8A24A', icon: 'cup' } as PassDesign, total: 6, filled: 4, strip: '/strips/cafe-bloom.jpg', tint: '#C9B48E', light: true, title: 'The morning regular', body: 'Six coffees in, the next one’s on you. The card fills itself every time they order.', pill: 'Café Bloom · 4 of 6', reward: 'Free coffee' },
-  { label: 'Barbers', design: { bg: '#1C1C1E', fg: '#F2F2F2', filled: '#B0B5BD', icon: 'scissors', badge: 'outline' } as PassDesign, total: 5, filled: 3, tint: '#8C7A66', light: false, title: 'Every fresh cut', body: 'Five visits, the sixth is on the house. A reason to book with you again instead of the shop next door.', pill: 'The Barbers · 3 of 5', reward: 'Free cut' },
-  { label: 'Bakeries', design: { bg: '#7A4A24', fg: '#FFF6E8', filled: '#F0C987', icon: 'sparkle' } as PassDesign, total: 5, filled: 2, tint: '#2F4A3A', light: false, title: 'Saturday pastries', body: 'Croissants on the way to the market, a free one on the sixth visit.', pill: 'Bake Haus · 2 of 5', reward: 'Free pastry' },
-  { label: 'Gyms', design: { bg: '#141619', fg: '#FFFFFF', filled: '#FF5C28', icon: 'dumbbell' } as PassDesign, total: 5, filled: 4, tint: '#9DB0BF', light: true, title: 'Keep the streak', body: 'Reward the sessions, not just the sign-up. Members see their progress every time they open their wallet.', pill: 'Verve Gym · 4 of 5', reward: 'Free PT session' },
-  { label: 'Salons', design: { bg: '#3B2436', fg: '#FBF2F7', filled: '#D9A3B8', icon: 'scissors' } as PassDesign, total: 5, filled: 3, tint: '#C7A9B8', light: true, title: 'Treat yourself, again', body: 'A little extra on their sixth visit keeps them in your chair, not someone else’s.', pill: 'Lumière Salon · 3 of 5', reward: 'Free add-on' },
-  { label: 'Pizzerias', design: { bg: '#1B1D2A', fg: '#F4F1EA', filled: '#D4AF6A', icon: 'star', badge: 'outline' } as PassDesign, total: 5, filled: 3, tint: '#D8A47F', light: true, title: 'Friday night slices', body: 'Every pizza earns a stamp. Five in, and the next slice is on you.', pill: 'Forno · 3 of 5', reward: 'Free margherita' },
-  { label: 'Juice bars', design: { bg: '#0E5C4A', fg: '#F2FFF9', filled: '#7BE495', icon: 'droplet' } as PassDesign, total: 5, filled: 3, tint: '#A9C7A0', light: true, title: 'After the workout', body: 'A stamp with every cold-press. The card lives right next to their gym pass.', pill: 'Press Juicery · 3 of 5', reward: 'Free blend' },
-  { label: 'Florists', design: { bg: '#1E3A2B', fg: '#F6FFF9', filled: '#F2789F', icon: 'flower' } as PassDesign, total: 6, filled: 4, tint: '#5B3A44', light: false, title: 'Flowers on Fridays', body: 'Weekly bouquet buyers become your best regulars. Thank them on their sixth bunch.', pill: 'Wild Stem · 4 of 6', reward: 'Free bouquet' },
-  { label: 'Nail studios', design: { bg: '#F6E7EC', fg: '#4A2638', filled: '#C2185B', icon: 'sparkle' } as PassDesign, total: 5, filled: 2, tint: '#B8C4CF', light: true, title: 'Fresh set, fresh stamp', body: 'Every appointment counts towards a treat they’ll actually come back for.', pill: 'The Nail Room · 2 of 5', reward: 'Free nail art' },
-  { label: 'Gelato', design: { bg: '#F3D9E3', fg: '#4A2B38', filled: '#E36588', icon: 'heart' } as PassDesign, total: 5, filled: 4, tint: '#2E4B3E', light: false, title: 'Summer, scoop by scoop', body: 'A stamp per cone all season long. Collect five and a scoop is on the house.', pill: 'Gelato Bianco · 4 of 5', reward: 'Free scoop' },
+// Card-template showcase. Each design is one of the product's 24 presets
+// (OnUsClub-backend/packages/shared/src/card-templates.ts), so these are
+// cards a café can actually create today. Business names are examples.
+export const TEMPLATE_SHOWCASE: { name: string; reward: string; member: string; total: number; filled: number; design: PassDesign }[] = [
+  { name: 'Koffie & Co', reward: 'Free cappuccino', member: 'Lotte', total: 6, filled: 4, design: { bg: '#2E1C12', fg: '#F5EFE6', filled: '#C8A24A', icon: 'cup' } },
+  { name: 'The Barbers', reward: 'Free cut', member: 'Daan', total: 5, filled: 3, design: { bg: '#1C1C1E', fg: '#F2F2F2', filled: '#B0B5BD', icon: 'scissors', badge: 'outline' } },
+  { name: 'Gelato Bianco', reward: 'Free scoop', member: 'Sara', total: 5, filled: 4, design: { bg: '#F3D9E3', fg: '#4A2B38', filled: '#E36588', icon: 'heart', patternOpacity: 0.18 } },
+  { name: 'Verve Gym', reward: 'Free PT session', member: 'Noah', total: 5, filled: 4, design: { bg: '#141619', fg: '#FFFFFF', filled: '#FF5C28', icon: 'dumbbell' } },
+  { name: 'Bake Haus', reward: 'Free pastry', member: 'Emma', total: 5, filled: 2, design: { bg: '#7A4A24', fg: '#FFF6E8', filled: '#F0C987', icon: 'sparkle' } },
+  { name: 'The Nail Room', reward: 'Free nail art', member: 'Fleur', total: 5, filled: 2, design: { bg: '#F6E7EC', fg: '#4A2638', filled: '#C2185B', icon: 'sparkle', patternOpacity: 0.2 } },
+  { name: 'Press Juicery', reward: 'Free blend', member: 'Milan', total: 5, filled: 3, design: { bg: '#0E5C4A', fg: '#F2FFF9', filled: '#7BE495', icon: 'droplet', patternOpacity: 0.16 } },
+  { name: 'Wild Stem', reward: 'Free bouquet', member: 'Julia', total: 6, filled: 4, design: { bg: '#1E3A2B', fg: '#F6FFF9', filled: '#F2789F', icon: 'flower', patternOpacity: 0.15 } },
+  { name: 'Pootjes', reward: 'Free treat bag', member: 'Sem', total: 6, filled: 3, design: { bg: '#26384A', fg: '#F2F8FF', filled: '#F5A623', icon: 'paw' } },
+  { name: 'Lumière Salon', reward: 'Free add-on', member: 'Anna', total: 5, filled: 3, design: { bg: '#3B2436', fg: '#FBF2F7', filled: '#D9A3B8', icon: 'scissors' } },
+  { name: 'Cadeautje', reward: '€5 off', member: 'Tess', total: 6, filled: 5, design: { bg: '#5C1A28', fg: '#FFF4F0', filled: '#E8C46A', icon: 'gift' } },
+  { name: 'Forno', reward: 'Free dessert', member: 'Luuk', total: 5, filled: 3, design: { bg: '#1B1D2A', fg: '#F4F1EA', filled: '#D4AF6A', icon: 'star', badge: 'outline' } },
 ]

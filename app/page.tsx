@@ -1,7 +1,7 @@
 import Nav from '@/components/site/Nav'
 import Hero from '@/components/site/Hero'
 import { BusinessMarquee } from '@/components/site/Marquees'
-import CollectCarousel from '@/components/site/CollectCarousel'
+import TemplateShowcase from '@/components/site/TemplateShowcase'
 import Story from '@/components/site/Story'
 import VideoShowcase from '@/components/site/VideoShowcase'
 import Features from '@/components/site/Features'
@@ -26,7 +26,7 @@ export default function Home() {
         <Story />
         <VideoShowcase />
         <Features />
-        <CollectCarousel />
+        <TemplateShowcase />
         <Setup />
         <Pricing />
         <FAQ />
