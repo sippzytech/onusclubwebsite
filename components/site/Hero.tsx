@@ -60,7 +60,7 @@ export default function Hero() {
             className="mx-auto mt-6 max-w-[520px] text-[18px] leading-relaxed text-muted lg:mx-0 sm:text-[20px]"
           >
             A digital stamp card in Apple &amp; Google Wallet. Customers add it with one scan, your staff scan it to add a
-            stamp, and a lock-screen nudge brings them back. No app, no paper.
+            stamp, and a message on their lock screen brings them back.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 14 }}

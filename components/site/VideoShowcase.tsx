@@ -66,7 +66,7 @@ export default function VideoShowcase() {
           <Eyebrow>See it in action</Eyebrow>
         </Reveal>
         <Headline
-          text="Three moments. *That’s it.*"
+          text="From the counter *to their wallet.*"
           className="mx-auto mt-5 max-w-[760px] text-[clamp(36px,5.4vw,64px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-forest"
           accentClassName="text-[#2f6b4c]"
         />

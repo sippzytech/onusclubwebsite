@@ -156,7 +156,7 @@ export default function Features() {
         <div className="max-w-[720px]">
           <Reveal><Eyebrow>Features</Eyebrow></Reveal>
           <Headline
-            text="Everything a loyalty card should do. *Nothing it shouldn’t.*"
+            text="Everything your regulars *need.*"
             className="mt-5 text-[clamp(34px,5vw,60px)] font-extrabold leading-[1.04] tracking-[-0.03em] text-forest"
           />
         </div>

@@ -34,12 +34,12 @@ export const STORY_STEPS = [
   {
     eyebrow: '01 · Scan',
     title: 'Customers scan your QR at the counter.',
-    body: 'A short form, thirty seconds. No app to download and no account to create.',
+    body: 'They fill in a short form. It takes about thirty seconds and there’s no app to download.',
   },
   {
     eyebrow: '02 · Save',
     title: 'The card drops into their wallet.',
-    body: 'Apple Wallet or Google Wallet, right next to their boarding passes. Always on them, never lost.',
+    body: 'It sits in Apple Wallet or Google Wallet next to their boarding passes, so they always have it with them.',
   },
   {
     eyebrow: '03 · Stamp',
@@ -67,12 +67,12 @@ export const FEATURES = [
   {
     key: 'scan',
     title: 'Scan once, stamp added',
-    body: 'Staff scan the QR on the customer’s wallet card and the stamp is added automatically. No extra hardware, no typing, no slowing down the queue.',
+    body: 'Staff scan the QR on the customer’s wallet card and the stamp is added for them. It works on the phone or laptop you already have.',
   },
   {
     key: 'fair',
     title: 'Nobody can game the card',
-    body: 'One stamp per card per day, enforced automatically. Your staff never have to police it.',
+    body: 'A card can only get one stamp a day, so your staff don’t have to keep an eye on it.',
   },
   {
     key: 'points',
@@ -119,11 +119,11 @@ export const PRICING = {
 export const FAQS = [
   {
     q: 'Do my customers need to download an app?',
-    a: 'No, and that’s the point. Customers scan a QR code and the card is added straight to Apple Wallet or Google Wallet. Nothing to install, no account to create.',
+    a: 'No. They scan a QR code and the card goes straight into Apple Wallet or Google Wallet. There’s nothing to install and no account to make.',
   },
   {
     q: 'Which phones does it work on?',
-    a: 'Any iPhone with Apple Wallet and any Android phone with Google Wallet. That covers practically every smartphone your customers carry.',
+    a: 'Any iPhone with Apple Wallet and any Android phone with Google Wallet, so pretty much every phone your customers have.',
   },
   {
     q: 'How long does setup take?',
@@ -139,7 +139,7 @@ export const FAQS = [
   },
   {
     q: 'Can I cancel at any time?',
-    a: 'Yes. Monthly plans can be cancelled any time without a penalty. Yearly plans are billed annually; if you cancel mid-year you keep access until the period ends.',
+    a: 'Yes. Monthly plans can be cancelled any time without a penalty. Yearly plans are billed once a year. If you cancel partway through, you keep access until the year is up.',
   },
   {
     q: 'Can I use OnUsClub across multiple locations?',
@@ -147,7 +147,7 @@ export const FAQS = [
   },
   {
     q: 'Who owns my customer data?',
-    a: 'You do, always. Every customer who joins is yours. We never sell or share your data with third parties.',
+    a: 'You do. Every customer who joins is yours, and we never sell or share your data.',
   },
 ]
 
